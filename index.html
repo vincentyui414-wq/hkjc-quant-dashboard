@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HKJC Quant Dashboard — 賽馬 T-15 + 歐足 T-30 PWA</title>
+  <meta name="description" content="Argon 5.9 香港賽馬 T-15 臨場覆核閘門與 Argon 4.0 歐洲五大聯賽足智彩 T-30 黃金賠率帶量化決策 PWA。" />
+  <meta name="theme-color" content="#0c0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HKJC Quant" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="HKJC Quant" class="brand-mark" />
+        <div class="brand-text">
+          <h1>HKJC Quant Terminal</h1>
+          <div class="brand-sub">Argon 5.9 賽馬 T-15 · Argon 4.0 歐足 T-30</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="主導覽">
+        <button class="nav-btn active" data-tab="racing" id="nav-racing">賽馬 T-15</button>
+        <button class="nav-btn" data-tab="football" id="nav-football">歐足 T-30</button>
+        <button class="nav-btn" data-tab="journal" id="nav-journal">覆盤 &amp; CLV</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="clock-pill" id="hkt-clock" title="香港時間 HKT">HKT --:--:--</span>
+        <button class="icon-btn" id="btn-notify" title="開啟 T-15 / T-30 到時提醒">提醒</button>
+        <button class="icon-btn" id="btn-theme" title="切換日/夜間模式">日間</button>
+        <button class="icon-btn primary" id="btn-install" style="display:none;">安裝 PWA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="offline-banner" id="offline-banner" role="status">
+      <span>離線模式運行中 — 所有 Argon 5.9 / 4.0 計算與紀錄均於本機即時保存</span>
+      <span class="mono">OFFLINE</span>
+    </div>
+
+    <!-- ==================================================================
+         VIEW 1: 賽馬 T-15 閘門 (Argon 5.9)
+         ================================================================== -->
+    <section id="view-racing" class="view-panel active" aria-labelledby="racing-heading">
+      <div class="gate-hero">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="racing-heading">賽馬 T-15 臨場倒數閘門（Argon 5.9）</h2>
+              <p class="panel-subtitle">開跑前 15–30 分鐘完成跑法申報、WP 綠格與當日跑道偏差覆核</p>
+            </div>
+            <span class="badge badge-info" id="racing-phase-badge">等待設定</span>
+          </div>
+
+          <div class="countdown-row">
+            <div>
+              <div class="countdown-display" id="racing-countdown">--:--</div>
+              <div class="countdown-meta">
+                <span class="badge badge-neutral mono" id="racing-overround-badge">抽水 Overround --%</span>
+                <span class="badge badge-neutral" id="racing-leaders-badge">天然領放 -- 匹</span>
+              </div>
+            </div>
+            <div class="form-grid" style="min-width: 240px;">
+              <div class="field">
+                <label for="r-label">場次標題</label>
+                <input type="text" id="r-label" />
+              </div>
+              <div class="field">
+                <label for="r-post-time">開跑時間 (HKT)</label>
+                <input type="time" id="r-post-time" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel verdict-box">
+          <div>
+            <div class="panel-header" style="margin-bottom:6px;">
+              <span class="badge badge-warn" id="racing-verdict-badge">初盤備戰</span>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="btn-log-racing">記錄至覆盤日誌</button>
+              </div>
+            </div>
+            <h3 class="verdict-headline" id="racing-verdict-title">--</h3>
+            <p class="verdict-detail" id="racing-verdict-desc">--</p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-label">最高勝率</div>
+              <div class="kpi-value" id="r-kpi-top1">--%</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">1-4 名勝率差</div>
+              <div class="kpi-value" id="r-kpi-gap">--%</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">🟥 紅牌大熱</div>
+              <div class="kpi-value" id="r-kpi-red">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">💣 爆冷伏兵</div>
+              <div class="kpi-value" id="r-kpi-sniper">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Module 22 / 19 / 21 Track & Rail Bias -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">賽道移欄與場地翻轉矩陣（模組 22 / 19 / 21）</h3>
+              <p class="panel-subtitle">自動判斷內欄優勢、雨後黃金外欄翻轉及濕慢泥地底磅加成</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="r-venue">馬場與跑道</label>
+              <select id="r-venue">
+                <option value="ST_TURF">沙田草地 (ST Turf)</option>
+                <option value="ST_AWT">沙田全天候泥地 (ST AWT)</option>
+                <option value="HV_TURF">跑馬地草地 (HV Turf)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-course">移欄</label>
+              <select id="r-course">
+                <option value="A">A 欄</option>
+                <option value="A+2">A+2 欄</option>
+                <option value="A+3">A+3 欄</option>
+                <option value="B">B 欄</option>
+                <option value="B+2">B+2 欄</option>
+                <option value="B+3">B+3 欄</option>
+                <option value="C">C 欄</option>
+                <option value="C+3">C+3 欄</option>
+                <option value="AWT">全天候</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-distance">途程 (米)</label>
+              <select id="r-distance">
+                <option value="1000">1000m</option>
+                <option value="1200">1200m</option>
+                <option value="1400">1400m</option>
+                <option value="1600">1600m</option>
+                <option value="1650">1650m</option>
+                <option value="1800">1800m</option>
+                <option value="2000">2000m</option>
+                <option value="2200">2200m</option>
+                <option value="2400">2400m</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-going">場地掛牌</label>
+              <select id="r-going">
+                <option value="GF">好至快地 (G/F)</option>
+                <option value="G">好地 (G)</option>
+                <option value="GY">好地至黏地 (G/Y)</option>
+                <option value="Y">黏地 (Y)</option>
+                <option value="S">軟地 (S)</option>
+                <option value="SL_AWT">濕慢泥地 (SL/WE)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-class">班次</label>
+              <select id="r-class">
+                <option value="G1">G1 級際賽</option>
+                <option value="G2">G2 級際賽</option>
+                <option value="G3">G3 讓磅賽</option>
+                <option value="C1">一班</option>
+                <option value="C2">二班</option>
+                <option value="C3">三班</option>
+                <option value="C4">四班</option>
+                <option value="C5">五班 (混戰高危)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-debutants">未出賽初出馬數</label>
+              <input type="number" id="r-debutants" min="0" max="14" value="1" />
+            </div>
+          </div>
+
+          <div class="check-list" style="margin-top:10px;">
+            <label class="check-item warn">
+              <input type="checkbox" id="r-outside-sweep" />
+              <div>
+                <div class="check-title">好地外疊順暢衝刺觸發器（同日首 4 場轉彎草地 ≥3 場由 8 檔外勝出）</div>
+                <div class="check-desc">勾選後立即將 C/C+3 外檔懲罰歸零，並給予外疊後上馬 +2.0% 衝刺加成。</div>
+              </div>
+            </label>
+            <label class="check-item warn">
+              <input type="checkbox" id="r-wet-qrate" />
+              <div>
+                <div class="check-title">實戰外欄入 Q 翻轉觸發（首 3 場草地 ≥8 檔外檔馬入 Q 率 ≥65%）</div>
+                <div class="check-desc">強制啟動模組 19：關閉 1–3 檔內欄加成，翻轉利好 6–12 檔輕磅後上馬。</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="bias-readout" id="racing-bias-readout"></div>
+        </div>
+
+        <!-- Module 16: T-15 Hard Gatekeeper Checklist -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">臨場 T-15 三項硬性覆核閘門（模組 16）</h3>
+              <p class="panel-subtitle">三項全數通過方可解鎖「確認執行」，任一異常即時修正或 SKIP</p>
+            </div>
+            <span class="badge badge-neutral mono" id="r-gate-progress">0 / 3</span>
+          </div>
+
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" id="r-gate-tactics" />
+              <div>
+                <div class="check-title">1. 跑法申報檢查（Stewards' Tactics Change）</div>
+                <div class="check-desc">已核實馬會董事小組公告，無重心熱門馬由「前置」臨時改為「早段留後」（若有請於下表勾選「改留後」強制降級）。</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="r-gate-green" />
+              <div>
+                <div class="check-title">2. WP 齊著綠格聰明錢偵測（8–25 倍冷馬異動）</div>
+                <div class="check-desc">已檢查閘前 15 分鐘賠率屏，若有 8–25 倍伏兵獨贏與位置同步著綠格，已於下表標記「綠格」強制納入 Box QP 及單 T。</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="r-gate-bias" />
+              <div>
+                <div class="check-title">3. 當日即時跑道偏差對齊確認</div>
+                <div class="check-desc">已核對同日已跑場次內外欄與領放/後上走勢，早盤雙核跑法與即時跑道偏差無正面衝突。</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+          <div class="btn-row" style="justify-content:space-between;">
+            <span class="panel-subtitle">防重複計算護欄：輕磅互斥取最高單項，單駒淨修正上限 ±8.0%。</span>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="btn-racing-sample">載入範例賽事</button>
+              <button class="btn btn-sm" id="btn-racing-add">+ 新增馬匹</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Runner Matrix Table -->
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">排位量化矩陣 · 去水 +EV、紅牌過濾器（模組 15）與 15–40 倍伏兵獵手（模組 23）</h3>
+            <p class="panel-subtitle">直接修改實盤賠率與模型勝率，即時重算 Power 去水機率、紅牌警報與 5 大伏兵基因</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>馬號/馬名</th>
+                <th>檔</th>
+                <th>負磅/減</th>
+                <th>跑法</th>
+                <th>實盤賠率</th>
+                <th>模型勝% / 三甲%</th>
+                <th>去水% / 公平倍</th>
+                <th>Edge α / +EV</th>
+                <th>臨場與伏兵基因標籤</th>
+                <th>Argon 5.9 判定</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="racing-runners-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Symmetric HK$200 Plan A vs Plan B -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">HK$200 雙方案並行對比注碼（對稱硬性配置）</h3>
+            <p class="panel-subtitle">嚴禁單吊死膽；紅牌/塞車大熱自動從方案 B 之 3 駒 Box QP 踢出，單 T 第 4 腳優先嵌入 💣 模組 23 爆冷伏兵</p>
+          </div>
+        </div>
+        <div class="plan-grid" id="racing-plans-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: 歐足 T-30 閘門 (Argon 4.0)
+         ================================================================== -->
+    <section id="view-football" class="view-panel" aria-labelledby="football-heading">
+      <div class="gate-hero">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="football-heading">歐足 T-30 / T-45 臨場覆核閘門（Argon 4.0）</h2>
+              <p class="panel-subtitle">開波前 45 分鐘核對正選名單，T-30 鎖定 1.60–2.50 黃金賠率帶零衝突核心</p>
+            </div>
+            <span class="badge badge-info" id="football-phase-badge">初盤階段</span>
+          </div>
+
+          <div class="countdown-row">
+            <div>
+              <div class="countdown-display" id="football-countdown">--:--</div>
+              <div class="countdown-meta">
+                <span class="badge badge-neutral" id="f-pool-badge">彩池 --</span>
+                <span class="badge badge-neutral mono" id="f-sweetspot-badge">1.60–2.50 黃金帶</span>
+              </div>
+            </div>
+            <div class="form-grid" style="min-width: 250px;">
+              <div class="field">
+                <label for="f-league">聯賽 / 盃賽</label>
+                <select id="f-league">
+                  <option value="EPL 英超">EPL 英超</option>
+                  <option value="La Liga 西甲">La Liga 西甲</option>
+                  <option value="Serie A 意甲">Serie A 意甲</option>
+                  <option value="Bundesliga 德甲">Bundesliga 德甲</option>
+                  <option value="Ligue 1 法甲">Ligue 1 法甲</option>
+                  <option value="UCL 歐聯">UCL 歐聯</option>
+                  <option value="UEL 歐霸">UEL 歐霸</option>
+                  <option value="UECL 歐協聯">UECL 歐協聯</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-kickoff">開波時間 (HKT)</label>
+                <input type="time" id="f-kickoff" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel verdict-box">
+          <div>
+            <div class="panel-header" style="margin-bottom:6px;">
+              <span class="badge badge-warn" id="football-verdict-badge">初盤觀察</span>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="btn-log-football">記錄至覆盤日誌</button>
+              </div>
+            </div>
+            <h3 class="verdict-headline" id="football-verdict-title">--</h3>
+            <p class="verdict-detail" id="football-verdict-desc">--</p>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-label">Pure Edge α</div>
+              <div class="kpi-value" id="f-kpi-alpha">--%</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">期望值 +EV</div>
+              <div class="kpi-value" id="f-kpi-ev">--%</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">1/4 凱利比例</div>
+              <div class="kpi-value" id="f-kpi-kelly">--%</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">建議注碼 (HK$)</div>
+              <div class="kpi-value" id="f-kpi-stake">$0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Inputs & 4 Sweet-Spot Sniper Gates -->
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">盤口去水、聰明錢共識與 1.60–2.50 四大硬性閘門</h3>
+            <p class="panel-subtitle">對比馬會賠率、模型勝率與 Pinnacle / Exchange 聰明錢共識，自動判定是否觸發馬會滯後錯價套利</p>
+          </div>
+          <span class="badge badge-pass" id="f-lag-badge" style="display:none;">🎯 馬會滯後錯價套利</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-match">對賽雙方</label>
+            <input type="text" id="f-match" />
+          </div>
+          <div class="field">
+            <label for="f-pool">足智彩官方彩池</label>
+            <select id="f-pool">
+              <option value="HAD">主客和 HAD ($10)</option>
+              <option value="HHA">讓球主客和 HHA ($10)</option>
+              <option value="HIL">入球大細 HIL ($10)</option>
+              <option value="CHL">開出角球大細 CHL ($10)</option>
+              <option value="FTS">半全場 FTS ($10)</option>
+              <option value="HDC">讓球 HDC ($200門檻·不可$10過關)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-selection">投注選項</label>
+            <input type="text" id="f-selection" />
+          </div>
+          <div class="field">
+            <label for="f-odds">馬會實盤賠率</label>
+            <input type="number" id="f-odds" step="0.01" min="1.01" />
+          </div>
+          <div class="field">
+            <label for="f-pmodel">模型勝率 P_model (%)</label>
+            <input type="number" id="f-pmodel" step="0.5" min="1" max="99" />
+          </div>
+          <div class="field">
+            <label for="f-psharp">聰明錢共識 P_sharp (%)</label>
+            <input type="number" id="f-psharp" step="0.5" min="1" max="99" />
+          </div>
+          <div class="field">
+            <label for="f-steam">盤口資金流向 (Steam)</label>
+            <select id="f-steam">
+              <option value="same">同向落飛 (支持選項)</option>
+              <option value="flat">盤口穩定</option>
+              <option value="against">逆向升水 (對抗聰明錢)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-bankroll">總本金池 (HK$)</label>
+            <input type="number" id="f-bankroll" step="100" min="100" />
+          </div>
+        </div>
+
+        <div class="gate-grid" id="football-gates-grid"></div>
+      </div>
+
+      <div class="two-col">
+        <!-- T-30 / T-45 Lineup Gate + 6-Dimension Signal Agreement -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">T-30 / T-45 正選名單確認閘門（4 項核心）</h3>
+              <p class="panel-subtitle">未出正選前嚴格標記「初盤觀察」，4 項核實後自動升級為「確認落注」</p>
+            </div>
+            <span class="badge badge-neutral mono" id="f-xi-progress">0 / 4</span>
+          </div>
+
+          <div class="check-list">
+            <label class="check-item">
+              <input type="checkbox" id="f-xi-gk" />
+              <div>
+                <div class="check-title">1. 正選門將 (Starting GK) 確認無臨時傷病／輪換</div>
+                <div class="check-desc">核對 PSxG 撲救核心是否正選把關。</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="f-xi-cb" />
+              <div>
+                <div class="check-title">2. 主力中堅組合 (CB Pairing) 完整出戰</div>
+                <div class="check-desc">防線高空球與造越位架構未被拆散。</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="f-xi-dm6" />
+              <div>
+                <div class="check-title">3. 防中樞紐 (#6 Holding Midfielder) 在陣</div>
+                <div class="check-desc">確認中場反搶與攻守轉換保護網完整。</div>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="f-xi-att" />
+              <div>
+                <div class="check-title">4. 核心射手／組織者 (Primary Striker / Creator) 正選</div>
+                <div class="check-desc">確認 npxG 輸出引擎非後備留力。</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="panel-title">六維訊號一致性評分（需 ≥ 5/6 零衝突）</h3>
+            </div>
+            <span class="badge badge-neutral mono" id="f-sig-progress">6 / 6</span>
+          </div>
+          <div class="form-grid">
+            <label class="check-item"><input type="checkbox" id="f-sig-npxg" /><span class="check-title">1. 時衰 npxG / PSxG</span></label>
+            <label class="check-item"><input type="checkbox" id="f-sig-elo" /><span class="check-title">2. Elo / Dixon-Coles</span></label>
+            <label class="check-item"><input type="checkbox" id="f-sig-tac" /><span class="check-title">3. 戰術風格對位</span></label>
+            <label class="check-item"><input type="checkbox" id="f-sig-fat" /><span class="check-title">4. 體能 / 輪換 / 戰意</span></label>
+            <label class="check-item"><input type="checkbox" id="f-sig-sharp" /><span class="check-title">5. 聰明錢共識一致</span></label>
+            <label class="check-item"><input type="checkbox" id="f-sig-trap" /><span class="check-title">6. 零紅牌防伏陷阱</span></label>
+          </div>
+        </div>
+
+        <!-- Trap Matrix + Synthetic DNB + Final-Leg Hedge -->
+        <div class="stack">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">防伏引擎 · 賽程、體能、輪換與球證矩陣</h3>
+                <p class="panel-subtitle">勾選命中之防伏因子，自動扣減模型勝率並觸發降級警告</p>
+              </div>
+            </div>
+            <div class="check-list">
+              <label class="check-item danger">
+                <input type="checkbox" id="f-trap-early" />
+                <div>
+                  <div class="check-title">早場作客慢熱（當地 12:30/13:00 · HKT 19:30/20:30）</div>
+                  <div class="check-desc">作客強隊 xG -10% 至 -12%，模型勝率自動折讓 -2.5%。</div>
+                </div>
+              </label>
+              <label class="check-item danger">
+                <input type="checkbox" id="f-trap-monday" />
+                <div>
+                  <div class="check-title">週一獨腳戲破密防（PPDA &gt; 13.5 / 新帥效應）</div>
+                  <div class="check-desc">主隊深讓高危，建議轉向 HIL 細或受讓 [+1]。</div>
+                </div>
+              </label>
+              <label class="check-item warn">
+                <input type="checkbox" id="f-trap-euro" />
+                <div>
+                  <div class="check-title">歐戰 &lt;72h 或高強度打吡 &lt;96h 疲勞衰減</div>
+                  <div class="check-desc">60 分鐘後逼搶能力下滑，末段失球風險上升。</div>
+                </div>
+              </label>
+              <label class="check-item danger">
+                <input type="checkbox" id="f-trap-cup" />
+                <div>
+                  <div class="check-title">盃賽／已出線輪換斷層（輪換 ≥5 名正選）</div>
+                  <div class="check-desc">強制 -45 至 -75 Elo 懲罰，模型勝率自動折讓 -5.0%。</div>
+                </div>
+              </label>
+              <label class="check-item warn">
+                <input type="checkbox" id="f-trap-ref" />
+                <div>
+                  <div class="check-title">嚴格球證執法（&gt;26 犯規/場）</div>
+                  <div class="check-desc">切割比賽節奏，利好 HIL 細、壓抑 CHL 角球大。</div>
+                </div>
+              </label>
+            </div>
+            <div class="bias-readout" id="football-traps-readout" style="display:none;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">跨彩池工具 · Synthetic DNB ($10 分注) &amp; 過關尾關鎖利</h3>
+                <p class="panel-subtitle">免觸發讓球 $200 門檻之等效平手盤，與走地「派彩快」對沖精算</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-dnb-h">HAD 主勝賠率</label>
+                <input type="number" id="f-dnb-h" step="0.01" />
+              </div>
+              <div class="field">
+                <label for="f-dnb-d">HAD 和局賠率</label>
+                <input type="number" id="f-dnb-d" step="0.01" />
+              </div>
+              <div class="field">
+                <label for="f-dnb-stake">總注碼 (HK$)</label>
+                <input type="number" id="f-dnb-stake" step="10" min="20" />
+              </div>
+            </div>
+            <div class="bias-readout" id="f-dnb-result" style="margin-top:8px;"></div>
+
+            <div class="divider"></div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-hedge-pot">過關潛在派彩 (HK$)</label>
+                <input type="number" id="f-hedge-pot" step="10" />
+              </div>
+              <div class="field">
+                <label for="f-hedge-opp">走地對家賠率</label>
+                <input type="number" id="f-hedge-opp" step="0.01" />
+              </div>
+              <div class="field">
+                <label for="f-hedge-orig">過關原注額 (HK$)</label>
+                <input type="number" id="f-hedge-orig" step="10" />
+              </div>
+            </div>
+            <div class="bias-readout" id="f-hedge-result" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: 覆盤日誌 & CLV / Brier 校準
+         ================================================================== -->
+    <section id="view-journal" class="view-panel" aria-labelledby="journal-heading">
+      <div class="panel" style="margin-bottom:16px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="journal-heading">賽後閉環校準 · CLV、Brier Score 與 30 場防過擬合護欄</h2>
+            <p class="panel-subtitle">所有紀錄儲存於本機 LocalStorage，支援 JSON 備份匯出／還原</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-export-json">匯出 JSON 備份</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              匯入 JSON
+              <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
+            </label>
+            <button class="btn btn-danger btn-sm" id="btn-clear-logs">清空紀錄</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip" style="margin-bottom:14px;">
+          <div class="kpi-cell">
+            <div class="kpi-label">已結算場數 / 勝率</div>
+            <div class="kpi-value" id="j-kpi-settled">0 / --%</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">淨損益 (HK$) / ROI</div>
+            <div class="kpi-value" id="j-kpi-pnl">$0 (0.0%)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">平均 CLV 終盤價值</div>
+            <div class="kpi-value" id="j-kpi-clv">--%</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">平均 Brier Score</div>
+            <div class="kpi-value" id="j-kpi-brier">--</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; margin-bottom:6px;">
+          <span style="font-weight:600;">30 場樣本防過度調參護欄（Anti-Overfitting Guard）</span>
+          <span class="mono" id="j-guard-text">0 / 30 場（未達調參門檻）</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="j-guard-bar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h3 class="panel-title">決策與結算清單</h3>
+            <p class="panel-subtitle">輸入終盤賠率（Closing Odds）與 4 類歸因標籤即可自動更新 CLV 與 Brier 校準指標</p>
+          </div>
+        </div>
+        <div id="journal-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-nav" aria-label="行動端導覽">
+    <button class="mobile-nav-btn active" data-tab="racing">
+      <span class="tab-code">T-15</span>
+      <span>賽馬閘門</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="football">
+      <span class="tab-code">T-30</span>
+      <span>歐足閘門</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="journal">
+      <span class="tab-code">CLV</span>
+      <span>覆盤校準</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/engine-racing.js"></script>
+  <script src="./js/engine-football.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

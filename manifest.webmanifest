@@ -1,0 +1,48 @@
+{
+  "name": "HKJC Quant Dashboard — 賽馬 T-15 + 歐足 T-30",
+  "short_name": "HKJC Quant",
+  "description": "Argon 5.9 香港賽馬 T-15 臨場覆核閘門與 Argon 4.0 歐洲五大聯賽足智彩 T-30 黃金賠率帶量化決策 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0f14",
+  "theme_color": "#0c0f14",
+  "lang": "zh-HK",
+  "categories": ["finance", "sports", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "賽馬 T-15 閘門",
+      "short_name": "賽馬 T-15",
+      "description": "開啟 Argon 5.9 賽馬臨場 T-15 覆核與 HK$200 雙方案",
+      "url": "./#racing",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "歐足 T-30 閘門",
+      "short_name": "歐足 T-30",
+      "description": "開啟 Argon 4.0 歐足 T-30 正選覆核與 1.60-2.50 濾網",
+      "url": "./#football",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
