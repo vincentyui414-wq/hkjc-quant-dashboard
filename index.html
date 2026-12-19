@@ -1,623 +1,993 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-HK" data-theme="dark">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HKJC Quant Dashboard — 賽馬 T-15 + 歐足 T-30 PWA</title>
-  <meta name="description" content="AI 自動入數、零手動打字之香港賽馬 T-15（Argon 5.9）與歐足 T-30（Argon 4.0）臨場實戰 PWA。" />
-  <meta name="theme-color" content="#0c0f14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SplitStride × Argon 5.9 Pro</title>
+  <meta name="description" content="SplitStride × Argon 5.9 香港賽馬 T-15 + Argon 4.0 歐足 T-30 量化實戰 PWA" />
+  <meta name="theme-color" content="#0c151c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="HKJC Quant" />
-
+  <meta name="apple-mobile-web-app-title" content="SplitStride Pro" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    :root {
+      --bg: #0c151c;
+      --surface: #13202a;
+      --surface-2: #192a36;
+      --border: #253b4a;
+      --text: #e6f0f5;
+      --muted: #8aa0af;
+      --teal: #4fd1c5;
+      --teal-dim: rgba(79, 209, 197, 0.14);
+      --gold: #f5b942;
+      --gold-dim: rgba(245, 185, 66, 0.15);
+      --red: #f56565;
+      --red-dim: rgba(245, 101, 101, 0.16);
+      --orange: #ed8936;
+      --blue: #63b3ed;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 82px;
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 21, 28, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .logo-mark { color: var(--teal); font-size: 18px; }
+    .meet-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 8px var(--teal);
+    }
+    .race-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 14px 10px;
+      scrollbar-width: none;
+    }
+    .race-strip::-webkit-scrollbar { display: none; }
+    .race-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .race-btn.active {
+      background: var(--surface-2);
+      border-color: var(--teal);
+      color: var(--text);
+    }
+    .race-btn.skip-btn.active {
+      border-color: var(--red);
+    }
+    .race-btn span {
+      font-size: 10px;
+      margin-left: 4px;
+      color: var(--teal);
+    }
+    .race-btn.awt span { color: var(--orange); }
+    .race-btn.skip-btn span { color: var(--red); }
+    .info-bar {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 14px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .info-bar strong { color: var(--text); }
+    .container { padding: 12px 14px; max-width: 680px; margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 10px; color: var(--muted); }
+    .kpi-val { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+    .b-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(245,185,66,0.4); }
+    .b-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(79,209,197,0.35); }
+    .b-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(245,101,101,0.4); }
+    .b-orange { background: rgba(237,137,54,0.18); color: var(--orange); border: 1px solid rgba(237,137,54,0.5); }
+    .b-gray { background: #1f303d; color: var(--muted); border: 1px solid var(--border); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .horse-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .dual-card {
+      background: var(--surface-2);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .dual-card.sub { border-color: var(--teal); }
+    .dual-name { font-size: 14px; font-weight: 700; margin: 4px 0 2px; }
+    .dual-meta { font-size: 11px; color: var(--muted); }
+    .dual-prob { font-size: 19px; font-weight: 800; color: var(--text); float: right; font-variant-numeric: tabular-nums; }
+    .table-head, .table-row {
+      display: grid;
+      grid-template-columns: 1.9fr 0.65fr 0.8fr 0.75fr;
+      align-items: center;
+      padding: 9px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .table-head { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .table-row { cursor: pointer; }
+    .table-row:hover { background: rgba(255,255,255,0.03); }
+    .table-row:last-child { border-bottom: none; }
+    .num-pill {
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 5px;
+      padding: 1px 3px;
+    }
+    .slider-group { margin-bottom: 10px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .pace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pace-header {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px;
+      background: var(--surface-2);
+      border-radius: 6px;
+    }
+    .pace-header.hl { color: var(--teal); border: 1px solid var(--teal); }
+    .pace-zone-label {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .pace-cell {
+      min-height: 54px;
+      background: rgba(12, 21, 28, 0.55);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .p-horse {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .p-horse.banker { border-color: var(--gold); background: rgba(245,185,66,0.12); }
+    .p-horse.core2 { border-color: var(--teal); background: rgba(79,209,197,0.10); }
+    .p-horse.longshot { border-color: var(--orange); }
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .split-row:last-child { border-bottom: none; }
+    .split-time {
+      background: rgba(79, 209, 197, 0.16);
+      color: var(--teal);
+      border: 1px solid rgba(79,209,197,0.4);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .gate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      gap: 8px;
+    }
+    .gate-row:last-child { border-bottom: none; }
+    .switch {
+      appearance: none;
+      width: 38px;
+      height: 22px;
+      background: #253b4a;
+      border-radius: 99px;
+      position: relative;
+      cursor: pointer;
+      transition: .2s;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: .2s;
+    }
+    .switch:checked { background: var(--teal); }
+    .switch:checked::after { transform: translateX(16px); }
+    .bet-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      gap: 8px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 21, 28, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 9px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border-top: 2px solid transparent;
+    }
+    .nav-btn.active {
+      color: var(--teal);
+      border-top-color: var(--teal);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      padding: 16px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 0.5fr;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      margin: 7px 0;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 99px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 99px; }
+    .hidden { display: none !important; }
+    .btn-primary {
+      width: 100%;
+      background: var(--teal);
+      color: #081217;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ghost.active { border-color: var(--teal); color: var(--teal); }
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--surface-2);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
+
+  <header class="topbar">
+    <div class="brand-row">
       <div class="brand">
-        <img src="./assets/icon.svg" alt="HKJC Quant" class="brand-mark" />
-        <div class="brand-text">
-          <h1>HKJC Quant</h1>
-          <div class="brand-sub">AI 自動入數 · T-15 / T-30 臨場實戰</div>
-        </div>
+        <span class="logo-mark">⚡</span>
+        <span class="meet-pill" id="meetPill">沙田 2026-12-20</span>
       </div>
-
-      <nav class="desktop-nav" aria-label="主導覽">
-        <button class="nav-btn active" data-tab="racing" id="nav-racing">賽馬 T-15</button>
-        <button class="nav-btn" data-tab="football" id="nav-football">歐足 T-30</button>
-        <button class="nav-btn" data-tab="journal" id="nav-journal">覆盤 &amp; CLV</button>
-      </nav>
-
-      <div class="header-actions">
-        <span class="clock-pill" id="hkt-clock" title="香港時間 HKT">HKT --:--:--</span>
-        <button class="icon-btn" id="btn-sync-cloud" title="拉取 AI 最新推送之賽日與球賽數據">同步賽日</button>
-        <button class="icon-btn" id="btn-notify" title="開啟 T-15 / T-30 到時提醒">提醒</button>
-        <button class="icon-btn" id="btn-theme" title="切換日/夜間模式">日間</button>
-        <button class="icon-btn primary" id="btn-install" style="display:none;">安裝 PWA</button>
+      <div class="top-right">
+        <button class="live-badge" id="syncBtn" onclick="syncCloud(true)" title="同步 AI 最新賽日">
+          <span class="live-dot"></span>ARGON 5.9 同步
+        </button>
       </div>
     </div>
+    <div class="race-strip" id="raceStrip"></div>
+    <div class="info-bar" id="infoBar"></div>
   </header>
 
-  <main class="app-main">
-    <div class="offline-banner" id="offline-banner" role="status">
-      <span>離線模式運行中 — 仍可檢視已快取賽日並進行 T-15 / T-30 覆核</span>
-      <span class="mono">OFFLINE</span>
-    </div>
-
-    <!-- ==================================================================
-         VIEW 1: 賽馬 T-15 實戰模式 (Argon 5.9 · Zero-Typing)
-         ================================================================== -->
-    <section id="view-racing" class="view-panel active" aria-labelledby="racing-heading">
-      <!-- AI Sync Status Banner -->
-      <div class="slate-banner">
-        <div class="slate-banner-meta">
-          <div class="slate-banner-title">
-            <span id="r-meeting-title">載入賽日中...</span>
-            <span class="badge badge-warn" id="r-sample-badge" style="display:none;">示範資料</span>
-            <span class="badge badge-pass" id="r-live-badge" style="display:none;">AI 真實賽日</span>
-          </div>
-          <div class="slate-banner-note" id="r-meeting-note">下次賽前只需在對話說「幫我分析今晚/星期日賽事並推上 PWA」，所有場次馬名賠率會自動載入，完全唔使自己打字。</div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" id="btn-sync-racing">🔄 同步 AI 賽日</button>
-        </div>
+  <main class="container">
+    <!-- TAB 1: 全卡 -->
+    <section id="tab-card" class="hidden">
+      <div class="card">
+        <h3 class="card-title"><span id="allCardTitle">沙田 全卡一頁總覽</span><span class="badge b-teal">AI 自動入數</span></h3>
+        <div class="kpi-row" id="allCardKpis"></div>
+        <button class="btn-primary" onclick="window.print()">列印 / 匯出 PDF 賽日總覽</button>
       </div>
-
-      <!-- Horizontal Race Selector Pills -->
-      <div class="pill-bar" id="racing-pill-bar" aria-label="切換場次"></div>
-
-      <!-- STEP 1: Verdict & Countdown -->
-      <div class="gate-hero">
-        <div class="panel verdict-box">
-          <div>
-            <div class="panel-header" style="margin-bottom:6px;">
-              <div>
-                <span class="step-badge">STEP 1</span>
-                <span class="badge badge-warn" id="racing-verdict-badge">等待 T-15 覆核</span>
-              </div>
-              <span class="badge badge-info" id="racing-phase-badge">早盤階段</span>
-            </div>
-            <h2 class="verdict-headline" id="racing-verdict-title">--</h2>
-            <p class="verdict-detail" id="racing-verdict-desc">--</p>
-            <div class="ai-note-box" id="racing-ai-summary" style="display:none;"></div>
-          </div>
-          <div class="countdown-row" style="margin-top:6px;">
-            <div>
-              <div class="kpi-label">距離開跑倒數（<span id="r-post-display" class="mono">--:--</span> HKT）</div>
-              <div class="countdown-display" id="racing-countdown">--:--</div>
-            </div>
-            <div class="kpi-strip" style="flex:1; min-width:220px;">
-              <div class="kpi-cell">
-                <div class="kpi-label">最高勝率</div>
-                <div class="kpi-value" id="r-kpi-top1">--%</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">🟥 紅牌踢走</div>
-                <div class="kpi-value" id="r-kpi-red">0</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">💣 伏兵</div>
-                <div class="kpi-value" id="r-kpi-sniper">0</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">抽水</div>
-                <div class="kpi-value" id="r-kpi-vig">--%</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP 2: 3-Tap T-15 Checklist -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h3 class="panel-title" id="racing-heading"><span class="step-badge">STEP 2</span>開跑前 15 分鐘：只需撳 3 格確認</h3>
-              <p class="panel-subtitle">望一望馬會 App 臨場賠率與跑道走勢，3 格全剔即解鎖落注</p>
-            </div>
-            <span class="badge badge-neutral mono" id="r-gate-progress">0 / 3</span>
-          </div>
-
-          <div class="check-list">
-            <label class="check-item">
-              <input type="checkbox" id="r-gate-tactics" />
-              <div>
-                <div class="check-title">1. 無重心熱門馬臨時申報「改留後」</div>
-                <div class="check-desc">若有，直接喺下面點該馬嘅「改留後」按鈕，系統即時降級。</div>
-              </div>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="r-gate-green" />
-              <div>
-                <div class="check-title">2. 已望馬會 App 有無 8–25 倍冷馬 WP 齊著綠格</div>
-                <div class="check-desc">若有冷馬突然落飛著綠格，點下面該馬嘅「WP 綠格」即自動塞入 Box QP 與單 T。</div>
-              </div>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="r-gate-bias" />
-              <div>
-                <div class="check-title">3. 今日頭幾場跑道偏差無同早盤相反</div>
-                <div class="check-desc">若今日突然狂利外疊衝刺，勾選下方跑道翻轉開關即可。</div>
-              </div>
-            </label>
-          </div>
-
-          <div class="check-list" style="margin-top:8px;">
-            <label class="check-item warn">
-              <input type="checkbox" id="r-outside-sweep" />
-              <div>
-                <div class="check-title">⚡ 臨場異常：今日首 4 場已有 ≥3 場由 8 檔外勝出（啟動外疊加成）</div>
-              </div>
-            </label>
-          </div>
-          <div class="bias-readout" id="racing-bias-readout"></div>
-        </div>
-      </div>
-
-      <!-- Quick Live Horse Cards (1-tap WP Green / Tactics Change — Zero Typing) -->
-      <div class="panel" style="margin-bottom:16px;">
-        <div class="panel-header">
-          <div>
-            <h3 class="panel-title">本場焦點馬匹一覽（臨場一撳即改綠格／改留後）</h3>
-            <p class="panel-subtitle">AI 已預先算好公平賠率、紅牌大熱與爆冷伏兵，毋須手動計算</p>
-          </div>
-          <span class="badge badge-neutral" id="racing-leaders-badge">天然領放 -- 匹</span>
-        </div>
-        <div class="quick-horse-grid" id="racing-quick-horses"></div>
-      </div>
-
-      <!-- STEP 3: Ready-to-Bet HK$200 Ticket -->
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h3 class="panel-title"><span class="step-badge">STEP 3</span>照抄飛紙 · HK$200 雙方案注單</h3>
-            <p class="panel-subtitle">紅牌塞車大熱已自動踢出 Box QP，單 T 第 4 腳優先嵌入 💣 爆冷伏兵</p>
-          </div>
-          <div class="btn-row">
-            <button class="btn btn-sm" id="btn-copy-racing">📋 複製注單文字</button>
-            <button class="btn btn-primary btn-sm" id="btn-log-racing">💾 記錄至覆盤日誌</button>
-          </div>
-        </div>
-        <div class="plan-grid" id="racing-plans-container"></div>
-      </div>
-
-      <!-- Collapsible Advanced Manual Editor -->
-      <details class="advanced-drawer">
-        <summary>
-          <span>⚙️ 進階設定：手動修改場次參數、馬匹賠率或新增馬匹（平時毋須打開）</span>
-          <span class="mono" style="font-size:0.78rem;">展開 / 收合</span>
-        </summary>
-        <div class="advanced-drawer-body">
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="field">
-              <label for="r-label">場次標題</label>
-              <input type="text" id="r-label" />
-            </div>
-            <div class="field">
-              <label for="r-post-time">開跑時間 (HKT)</label>
-              <input type="time" id="r-post-time" />
-            </div>
-            <div class="field">
-              <label for="r-venue">馬場與跑道</label>
-              <select id="r-venue">
-                <option value="ST_TURF">沙田草地 (ST Turf)</option>
-                <option value="ST_AWT">沙田全天候泥地 (ST AWT)</option>
-                <option value="HV_TURF">跑馬地草地 (HV Turf)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-course">移欄</label>
-              <select id="r-course">
-                <option value="A">A 欄</option>
-                <option value="A+2">A+2 欄</option>
-                <option value="A+3">A+3 欄</option>
-                <option value="B">B 欄</option>
-                <option value="B+2">B+2 欄</option>
-                <option value="B+3">B+3 欄</option>
-                <option value="C">C 欄</option>
-                <option value="C+3">C+3 欄</option>
-                <option value="AWT">全天候</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-distance">途程 (米)</label>
-              <select id="r-distance">
-                <option value="1000">1000m</option>
-                <option value="1200">1200m</option>
-                <option value="1400">1400m</option>
-                <option value="1600">1600m</option>
-                <option value="1650">1650m</option>
-                <option value="1800">1800m</option>
-                <option value="2000">2000m</option>
-                <option value="2200">2200m</option>
-                <option value="2400">2400m</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-going">場地掛牌</label>
-              <select id="r-going">
-                <option value="GF">好至快地 (G/F)</option>
-                <option value="G">好地 (G)</option>
-                <option value="GY">好地至黏地 (G/Y)</option>
-                <option value="Y">黏地 (Y)</option>
-                <option value="S">軟地 (S)</option>
-                <option value="SL_AWT">濕慢泥地 (SL/WE)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-class">班次</label>
-              <select id="r-class">
-                <option value="G1">G1 級際賽</option>
-                <option value="G2">G2 級際賽</option>
-                <option value="G3">G3 讓磅賽</option>
-                <option value="C1">一班</option>
-                <option value="C2">二班</option>
-                <option value="C3">三班</option>
-                <option value="C4">四班</option>
-                <option value="C5">五班 (混戰高危)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="r-debutants">未出賽初出馬數</label>
-              <input type="number" id="r-debutants" min="0" max="14" value="1" />
-            </div>
-          </div>
-
-          <label class="check-item warn" style="margin-bottom:12px;">
-            <input type="checkbox" id="r-wet-qrate" />
-            <div>
-              <div class="check-title">實戰外欄入 Q 翻轉觸發（首 3 場草地 ≥8 檔外檔馬入 Q 率 ≥65%）</div>
-            </div>
-          </label>
-
-          <div class="btn-row" style="margin-bottom:10px; justify-content:space-between;">
-            <span class="panel-subtitle">全場馬匹詳細數據表（可直接改賠率／模型勝率）</span>
-            <button class="btn btn-sm" id="btn-racing-add">+ 新增馬匹</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>馬號/馬名</th>
-                  <th>檔</th>
-                  <th>負磅/減</th>
-                  <th>跑法</th>
-                  <th>實盤賠率</th>
-                  <th>模型勝% / 三甲%</th>
-                  <th>去水% / 公平倍</th>
-                  <th>Edge α / +EV</th>
-                  <th>臨場與伏兵標籤</th>
-                  <th>判定</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="racing-runners-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </details>
+      <div id="allCardList"></div>
     </section>
 
-    <!-- ==================================================================
-         VIEW 2: 歐足 T-30 實戰模式 (Argon 4.0 · Zero-Typing)
-         ================================================================== -->
-    <section id="view-football" class="view-panel" aria-labelledby="football-heading">
-      <!-- AI Sync Status Banner -->
-      <div class="slate-banner">
-        <div class="slate-banner-meta">
-          <div class="slate-banner-title">
-            <span id="f-slate-title">載入歐足賽程中...</span>
-            <span class="badge badge-warn" id="f-sample-badge" style="display:none;">示範資料</span>
-            <span class="badge badge-pass" id="f-live-badge" style="display:none;">AI 真實賽程</span>
-          </div>
-          <div class="slate-banner-note" id="f-slate-note">開波前 30–45 分鐘核對 4 項正選名單（GK / CB / #6 / 核心攻擊手），4 格全剔即升級為確認落注。</div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" id="btn-sync-football">🔄 同步 AI 賽程</button>
-        </div>
+    <!-- TAB 2: 總覽 -->
+    <section id="tab-overview">
+      <div class="card">
+        <h3 class="card-title">
+          <span id="overviewHeader">R1 核心雙核結構（Argon 5.9）</span>
+          <span class="badge b-teal" id="raceTrackBadge">草地 C+3</span>
+        </h3>
+        <div class="dual-grid" id="dualCoreGrid"></div>
+        <div style="font-size:12px; color:var(--muted); background:var(--bg); padding:8px 10px; border-radius:8px; border:1px solid var(--border); line-height:1.5;" id="strategyTip"></div>
       </div>
 
-      <!-- Horizontal Match Selector Pills -->
-      <div class="pill-bar" id="football-pill-bar" aria-label="切換球賽"></div>
-
-      <!-- STEP 1 & STEP 2 -->
-      <div class="gate-hero">
-        <div class="panel verdict-box">
+      <div class="card">
+        <h3 class="card-title">
+          <span>全場綜合評分與勝率表</span>
           <div>
-            <div class="panel-header" style="margin-bottom:6px;">
-              <div>
-                <span class="step-badge">STEP 1</span>
-                <span class="badge badge-warn" id="football-verdict-badge">初盤觀察</span>
-                <span class="badge badge-pass" id="f-lag-badge" style="display:none;">🎯 馬會滯後錯價</span>
-              </div>
-              <span class="badge badge-info" id="football-phase-badge">初盤階段</span>
-            </div>
-            <h2 class="verdict-headline" id="football-verdict-title">--</h2>
-            <p class="verdict-detail" id="football-verdict-desc">--</p>
-            <div class="ai-note-box" id="football-ai-summary" style="display:none;"></div>
+            <button class="btn-ghost active" id="sortWinBtn" onclick="setSort('win')">勝率</button>
+            <button class="btn-ghost" id="sortEdgeBtn" onclick="setSort('edge')">值博</button>
           </div>
-
-          <div class="countdown-row" style="margin-top:8px;">
-            <div>
-              <div class="kpi-label">開波倒數（<span id="f-kickoff-display" class="mono">--:--</span> HKT · <span id="f-pool-badge">--</span>）</div>
-              <div class="countdown-display" id="football-countdown">--:--</div>
-            </div>
-            <div class="kpi-strip" style="flex:1; min-width:220px;">
-              <div class="kpi-cell">
-                <div class="kpi-label">投注選項</div>
-                <div class="kpi-value" id="f-kpi-pick" style="font-size:0.9rem;">--</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">Edge α / +EV</div>
-                <div class="kpi-value" id="f-kpi-alpha">--%</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">1/4 凱利</div>
-                <div class="kpi-value" id="f-kpi-kelly">--%</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label">建議注碼</div>
-                <div class="kpi-value num-pos" id="f-kpi-stake">$0</div>
-              </div>
-            </div>
-          </div>
+        </h3>
+        <div class="table-head">
+          <div>馬匹 / 檔位</div>
+          <div style="text-align:right">勝率</div>
+          <div style="text-align:right">港/澳</div>
+          <div style="text-align:right">訊號</div>
         </div>
-
-        <!-- STEP 2: T-30 / T-45 4-Tap Starting XI Gate -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h3 class="panel-title" id="football-heading"><span class="step-badge">STEP 2</span>開波前 30–45 分鐘：剔 4 格正選確認</h3>
-              <p class="panel-subtitle">睇完官方正選名單（Sofascore / FotMob），無爆冷輪換就全剔</p>
-            </div>
-            <span class="badge badge-neutral mono" id="f-xi-progress">0 / 4</span>
-          </div>
-
-          <div class="check-list">
-            <label class="check-item">
-              <input type="checkbox" id="f-xi-gk" />
-              <div><div class="check-title">1. 正選門將 (GK) 無輪換／傷缺</div></div>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="f-xi-cb" />
-              <div><div class="check-title">2. 主力中堅組合 (CB) 完整正選</div></div>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="f-xi-dm6" />
-              <div><div class="check-title">3. 防中樞紐 (#6) 正常出戰</div></div>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" id="f-xi-att" />
-              <div><div class="check-title">4. 核心射手／組織者正選上陣</div></div>
-            </label>
-          </div>
-
-          <div class="btn-row" style="margin-top:12px; justify-content:space-between;">
-            <button class="btn btn-sm" id="btn-xi-all">⚡ 正選無異動：一鍵全剔</button>
-            <div class="btn-row">
-              <button class="btn btn-sm" id="btn-copy-football">📋 複製注單</button>
-              <button class="btn btn-primary btn-sm" id="btn-log-football">💾 記錄至覆盤</button>
-            </div>
-          </div>
-        </div>
+        <div id="runnerTable"></div>
       </div>
-
-      <!-- STEP 3: 4 Gates Summary -->
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h3 class="panel-title"><span class="step-badge">STEP 3</span>1.60–2.50 四大硬性閘門狀態</h3>
-            <p class="panel-subtitle">全數 PASS 即達 S-Tier 落注標準</p>
-          </div>
-          <span class="badge badge-neutral mono" id="f-sweetspot-badge">1.60–2.50 黃金帶</span>
-        </div>
-        <div class="gate-grid" id="football-gates-grid"></div>
-        <div class="bias-readout" id="football-traps-readout" style="display:none;"></div>
-      </div>
-
-      <!-- Collapsible Advanced Football Editor & Calculators -->
-      <details class="advanced-drawer">
-        <summary>
-          <span>⚙️ 進階設定：手動修改賠率、防伏開關、Synthetic DNB 與尾關走地鎖利計算機</span>
-          <span class="mono" style="font-size:0.78rem;">展開 / 收合</span>
-        </summary>
-        <div class="advanced-drawer-body">
-          <div class="form-grid" style="margin-bottom:14px;">
-            <div class="field">
-              <label for="f-league">聯賽 / 盃賽</label>
-              <select id="f-league">
-                <option value="EPL 英超">EPL 英超</option>
-                <option value="La Liga 西甲">La Liga 西甲</option>
-                <option value="Serie A 意甲">Serie A 意甲</option>
-                <option value="Bundesliga 德甲">Bundesliga 德甲</option>
-                <option value="Ligue 1 法甲">Ligue 1 法甲</option>
-                <option value="UCL 歐聯">UCL 歐聯</option>
-                <option value="UEL 歐霸">UEL 歐霸</option>
-                <option value="UECL 歐協聯">UECL 歐協聯</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-match">對賽雙方</label>
-              <input type="text" id="f-match" />
-            </div>
-            <div class="field">
-              <label for="f-kickoff">開波時間 (HKT)</label>
-              <input type="time" id="f-kickoff" />
-            </div>
-            <div class="field">
-              <label for="f-pool">彩池</label>
-              <select id="f-pool">
-                <option value="HAD">主客和 HAD ($10)</option>
-                <option value="HHA">讓球主客和 HHA ($10)</option>
-                <option value="HIL">入球大細 HIL ($10)</option>
-                <option value="CHL">開出角球大細 CHL ($10)</option>
-                <option value="FTS">半全場 FTS ($10)</option>
-                <option value="HDC">讓球 HDC ($200門檻)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-selection">投注選項</label>
-              <input type="text" id="f-selection" />
-            </div>
-            <div class="field">
-              <label for="f-odds">馬會實盤賠率</label>
-              <input type="number" id="f-odds" step="0.01" min="1.01" />
-            </div>
-            <div class="field">
-              <label for="f-pmodel">模型勝率 (%)</label>
-              <input type="number" id="f-pmodel" step="0.5" min="1" max="99" />
-            </div>
-            <div class="field">
-              <label for="f-psharp">聰明錢共識 (%)</label>
-              <input type="number" id="f-psharp" step="0.5" min="1" max="99" />
-            </div>
-            <div class="field">
-              <label for="f-steam">盤口流向</label>
-              <select id="f-steam">
-                <option value="same">同向落飛</option>
-                <option value="flat">穩定</option>
-                <option value="against">逆向升水</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-bankroll">總本金池 (HK$)</label>
-              <input type="number" id="f-bankroll" step="100" min="100" />
-            </div>
-          </div>
-
-          <div class="two-col">
-            <div>
-              <div class="panel-header" style="margin-bottom:8px;">
-                <span class="panel-title">六維訊號一致性</span>
-                <span class="badge badge-neutral mono" id="f-sig-progress">6 / 6</span>
-              </div>
-              <div class="form-grid" style="margin-bottom:14px;">
-                <label class="check-item"><input type="checkbox" id="f-sig-npxg" /><span class="check-title">1. npxG / PSxG</span></label>
-                <label class="check-item"><input type="checkbox" id="f-sig-elo" /><span class="check-title">2. Elo / Poisson</span></label>
-                <label class="check-item"><input type="checkbox" id="f-sig-tac" /><span class="check-title">3. 戰術對位</span></label>
-                <label class="check-item"><input type="checkbox" id="f-sig-fat" /><span class="check-title">4. 體能/戰意</span></label>
-                <label class="check-item"><input type="checkbox" id="f-sig-sharp" /><span class="check-title">5. 聰明錢一致</span></label>
-                <label class="check-item"><input type="checkbox" id="f-sig-trap" /><span class="check-title">6. 零紅牌陷阱</span></label>
-              </div>
-              <div class="check-list">
-                <label class="check-item danger"><input type="checkbox" id="f-trap-early" /><span class="check-title">早場作客慢熱 (-2.5%)</span></label>
-                <label class="check-item danger"><input type="checkbox" id="f-trap-monday" /><span class="check-title">週一獨腳戲破密防 (-2.0%)</span></label>
-                <label class="check-item warn"><input type="checkbox" id="f-trap-euro" /><span class="check-title">歐戰 &lt;72h / 打吡 &lt;96h 疲勞 (-2.0%)</span></label>
-                <label class="check-item danger"><input type="checkbox" id="f-trap-cup" /><span class="check-title">盃賽輪換 ≥5 正選 (-5.0%)</span></label>
-                <label class="check-item warn"><input type="checkbox" id="f-trap-ref" /><span class="check-title">嚴格球證 &gt;26 犯規/場</span></label>
-              </div>
-            </div>
-
-            <div>
-              <div class="panel-title" style="margin-bottom:8px;">Synthetic DNB ($10 分注) &amp; 尾關鎖利</div>
-              <div class="form-grid">
-                <div class="field"><label for="f-dnb-h">HAD 主勝</label><input type="number" id="f-dnb-h" step="0.01" /></div>
-                <div class="field"><label for="f-dnb-d">HAD 和局</label><input type="number" id="f-dnb-d" step="0.01" /></div>
-                <div class="field"><label for="f-dnb-stake">總注碼</label><input type="number" id="f-dnb-stake" step="10" min="20" /></div>
-              </div>
-              <div class="bias-readout" id="f-dnb-result" style="margin-top:8px;"></div>
-              <div class="divider"></div>
-              <div class="form-grid">
-                <div class="field"><label for="f-hedge-pot">過關潛在派彩</label><input type="number" id="f-hedge-pot" step="10" /></div>
-                <div class="field"><label for="f-hedge-opp">走地對家賠率</label><input type="number" id="f-hedge-opp" step="0.01" /></div>
-                <div class="field"><label for="f-hedge-orig">過關原注額</label><input type="number" id="f-hedge-orig" step="10" /></div>
-              </div>
-              <div class="bias-readout" id="f-hedge-result" style="margin-top:8px;"></div>
-            </div>
-          </div>
-        </div>
-      </details>
     </section>
 
-    <!-- ==================================================================
-         VIEW 3: 覆盤日誌 & CLV / Brier 校準
-         ================================================================== -->
-    <section id="view-journal" class="view-panel" aria-labelledby="journal-heading">
-      <div class="panel" style="margin-bottom:16px;">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title" id="journal-heading">賽後閉環校準 · CLV、Brier Score 與 30 場防過擬合護欄</h2>
-            <p class="panel-subtitle">所有紀錄儲存於本機 LocalStorage，支援 JSON 備份匯出／還原</p>
+    <!-- TAB 3: 步速 -->
+    <section id="tab-pace" class="hidden">
+      <div class="card">
+        <h3 class="card-title"><span>賽前基準與偏差微調（模組 22）</span></h3>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>外欄有利</span>
+            <strong id="railVal" style="color:var(--teal)">欄邊偏差: 0.0</strong>
+            <span>內欄有利</span>
           </div>
-          <div class="btn-row">
-            <button class="btn btn-sm" id="btn-export-json">匯出 JSON 備份</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
-              匯入 JSON
-              <input type="file" id="input-import-json" accept="application/json" style="display:none;" />
-            </label>
-            <button class="btn btn-danger btn-sm" id="btn-clear-logs">清空紀錄</button>
-          </div>
+          <input type="range" id="railSlider" min="-5" max="5" step="0.5" value="0" oninput="updateBias()" />
         </div>
-
-        <div class="kpi-strip" style="margin-bottom:14px;">
-          <div class="kpi-cell">
-            <div class="kpi-label">已結算場數 / 勝率</div>
-            <div class="kpi-value" id="j-kpi-settled">0 / --%</div>
+        <div class="slider-group" style="margin-bottom:0">
+          <div class="slider-label">
+            <span>利後上</span>
+            <strong id="paceVal" style="color:var(--teal)">步速偏差: 0.0</strong>
+            <span>利前領</span>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">淨損益 (HK$) / ROI</div>
-            <div class="kpi-value" id="j-kpi-pnl">$0 (0.0%)</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">平均 CLV 終盤價值</div>
-            <div class="kpi-value" id="j-kpi-clv">--%</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">平均 Brier Score</div>
-            <div class="kpi-value" id="j-kpi-brier">--</div>
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; margin-bottom:6px;">
-          <span style="font-weight:600;">30 場樣本防過度調參護欄（Anti-Overfitting Guard）</span>
-          <span class="mono" id="j-guard-text">0 / 30 場（未達調參門檻）</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="j-guard-bar" style="width:0%;"></div>
+          <input type="range" id="paceSlider" min="-5" max="5" step="0.5" value="0" oninput="updateBias()" />
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h3 class="panel-title">決策與結算清單</h3>
-            <p class="panel-subtitle">輸入終盤賠率（Closing Odds）與 4 類歸因標籤即可自動更新 CLV 與 Brier 校準指標</p>
-          </div>
-        </div>
-        <div id="journal-list"></div>
+      <div class="card">
+        <h3 class="card-title">
+          <span id="paceTrackTitle">沙田 草地 C+3 • 1400m</span>
+          <span class="badge b-gray">順時針 • 右側內欄</span>
+        </h3>
+        <div class="pace-grid" id="paceMatrix"></div>
       </div>
+
+      <div class="card">
+        <h3 class="card-title"><span>⚡ 末段 200 米分段走勢與體力</span><span class="badge b-teal">最快優先</span></h3>
+        <div id="splitList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 投注 -->
+    <section id="tab-bet" class="hidden">
+      <div class="card">
+        <h3 class="card-title">
+          <span id="betHeader">Argon 5.9 · $200 雙核注碼配置</span>
+          <span class="badge b-gold">方案 B</span>
+        </h3>
+        <div class="gate-row" style="border-top:1px solid var(--border); padding-top:10px;">
+          <div>
+            <strong>模組 15/20 紅牌大熱連動</strong>
+            <div style="font-size:11px; color:var(--muted)">自動將 3.2 倍以下高危大熱踢出 3 駒 Box QP</div>
+          </div>
+          <input type="checkbox" class="switch" id="redCardToggle" checked onchange="renderBetting()" />
+        </div>
+        <div id="betList" style="margin-top:8px;"></div>
+        <button class="btn-primary" style="margin-top:8px;" onclick="copyTicket()">📋 一鍵複製本場 HK$200 注單</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title"><span>T-15 分鐘臨場覆檢閘門（模組 16）</span><span class="badge b-teal" id="gateStatusBadge">0 / 3</span></h3>
+        <div class="gate-row">
+          <span>1. 練馬師跑法申報（無改留後）</span>
+          <input type="checkbox" class="switch t15-gate" onchange="updateGateBadge()" />
+        </div>
+        <div class="gate-row">
+          <span>2. WP 齊著綠格聰明錢偵測</span>
+          <input type="checkbox" class="switch t15-gate" onchange="updateGateBadge()" />
+        </div>
+        <div class="gate-row">
+          <span>3. 當日即時跑道偏差核對</span>
+          <input type="checkbox" class="switch t15-gate" onchange="updateGateBadge()" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 歐足 T-30 -->
+    <section id="tab-football" class="hidden">
+      <div class="card">
+        <h3 class="card-title">
+          <span>⚽ 歐足 T-30 黃金賠率帶精選</span>
+          <span class="badge b-teal">Argon 4.0</span>
+        </h3>
+        <div style="font-size:12px; color:var(--muted); line-height:1.5;">
+          鎖定 <strong style="color:var(--text)">1.60–2.50</strong> 高命中區間（α ≥ +3.5% ＋ 聰明錢共識）。開波前 30–45 分鐘核對官方正選名單無輪換，向右撥動開關即升級「確認落注」。
+        </div>
+      </div>
+      <div id="footballList"></div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Tab Bar -->
-  <nav class="mobile-nav" aria-label="行動端導覽">
-    <button class="mobile-nav-btn active" data-tab="racing">
-      <span class="tab-code">T-15</span>
-      <span>賽馬實戰</span>
-    </button>
-    <button class="mobile-nav-btn" data-tab="football">
-      <span class="tab-code">T-30</span>
-      <span>歐足實戰</span>
-    </button>
-    <button class="mobile-nav-btn" data-tab="journal">
-      <span class="tab-code">CLV</span>
-      <span>覆盤校準</span>
-    </button>
+  <nav class="bottom-nav">
+    <button class="nav-btn" data-tab="card" onclick="switchTab('card')"><span>☰</span>全卡</button>
+    <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')"><span>▦</span>總覽</button>
+    <button class="nav-btn" data-tab="pace" onclick="switchTab('pace')"><span>◷</span>步速</button>
+    <button class="nav-btn" data-tab="bet" onclick="switchTab('bet')"><span>⊞</span>投注</button>
+    <button class="nav-btn" data-tab="football" onclick="switchTab('football')"><span>⚽</span>歐足</button>
   </nav>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()">
+    <div class="modal" id="modalBody" onclick="event.stopPropagation()"></div>
+  </div>
 
-  <script src="./js/storage.js"></script>
-  <script src="./js/engine-racing.js"></script>
-  <script src="./js/engine-football.js"></script>
-  <script src="./js/app.js"></script>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let appData = { meetingLabel: '沙田 2026-12-20', going: '好地', races: [], football: [] };
+    let activeRaceId = 1;
+    let sortMode = 'win';
+    const footballConfirmed = {};
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCurrentRace() {
+      return appData.races.find(r => r.id === activeRaceId) || appData.races[0];
+    }
+
+    async function syncCloud(notify = false) {
+      try {
+        const res = await fetch('./data/today.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        appData = await res.json();
+        document.getElementById('meetPill').textContent = appData.meetingLabel || 'HKJC 賽日';
+        if (!appData.races.some(r => r.id === activeRaceId) && appData.races.length) {
+          // Default to main target race (e.g., R11 or first non-skip)
+          const main = appData.races.find(r => (r.note || '').includes('主戰場')) || appData.races[0];
+          activeRaceId = main.id;
+        }
+        renderAll();
+        if (notify) showToast('✅ 已同步 AI 最新真實賽日與歐足數據');
+      } catch (e) {
+        if (notify) showToast('離線模式：使用已快取資料');
+      }
+    }
+
+    function renderAll() {
+      renderRaceStrip();
+      renderAllCards();
+      renderOverview();
+      renderPace();
+      renderBetting();
+      renderFootball();
+      updateGateBadge();
+    }
+
+    function renderRaceStrip() {
+      const strip = document.getElementById('raceStrip');
+      strip.innerHTML = appData.races.map(r => `
+        <button class="race-btn ${r.id === activeRaceId ? 'active' : ''} ${r.track === 'AWT' ? 'awt' : ''} ${r.skip ? 'skip-btn' : ''}" onclick="selectRace(${r.id})">
+          R${r.id}<span>${r.skip ? 'SKIP' : r.track}</span>
+        </button>
+      `).join('');
+      const cr = getCurrentRace();
+      if (!cr) return;
+      document.getElementById('infoBar').innerHTML =
+        `<strong>${cr.time || ''}</strong> • 場地：<strong>${appData.going || '好地'}</strong> • ${cr.surface} • ${cr.dist} • 步速：<strong>${cr.pace}</strong>`;
+      document.getElementById('overviewHeader').textContent = `R${cr.id} ${cr.name || ''}（Argon 5.9）`;
+      document.getElementById('raceTrackBadge').textContent = `${cr.cls} · ${cr.surface}`;
+      document.getElementById('paceTrackTitle').textContent = `R${cr.id} ${cr.surface} • ${cr.dist}`;
+      document.getElementById('strategyTip').textContent = cr.note;
+    }
+
+    function selectRace(id) {
+      activeRaceId = id;
+      renderRaceStrip();
+      renderOverview();
+      renderPace();
+      renderBetting();
+    }
+
+    function switchTab(tab) {
+      ['card', 'overview', 'pace', 'bet', 'football'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    function renderAllCards() {
+      const total = appData.races.length;
+      const redCount = appData.races.filter(r => r.runners.some(x => x.tag === 'RED')).length;
+      const playable = appData.races.filter(r => !r.skip).length;
+      document.getElementById('allCardTitle').textContent = `${appData.meetingLabel} 全卡總覽`;
+      document.getElementById('allCardKpis').innerHTML = `
+        <div class="kpi-box"><div class="kpi-label">精選場次</div><div class="kpi-val">${total} 場</div></div>
+        <div class="kpi-box"><div class="kpi-label">可博強場</div><div class="kpi-val" style="color:var(--gold)">${playable} 場</div></div>
+        <div class="kpi-box"><div class="kpi-label">紅牌警告</div><div class="kpi-val" style="color:var(--red)">${redCount} 場</div></div>
+      `;
+
+      document.getElementById('allCardList').innerHTML = appData.races.map(r => {
+        const b1 = r.runners.find(x => x.tag === 'BANKER') || r.runners[0];
+        const b2 = r.runners.find(x => x.tag === 'CORE2') || r.runners[1];
+        const bomb = r.runners.find(x => x.tag === 'BOMB');
+        return `
+          <div class="card" style="cursor:pointer" onclick="selectRace(${r.id}); switchTab('overview');">
+            <div class="card-title">
+              <span><span class="badge b-gray">R${r.id} ${r.time || ''}</span>${r.cls} ${r.dist} <span class="badge b-teal">${r.track}</span></span>
+              <span>${r.skip ? '<span class="badge b-red">⛔ SKIP</span>' : '<span class="badge b-gold">可博</span>'}</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.45;">${r.note}</div>
+            <div class="chip-row">
+              ${b1 ? `<span class="horse-chip" style="border-color:var(--gold)">核A #${b1.num} ${b1.name}</span>` : ''}
+              ${b2 ? `<span class="horse-chip" style="border-color:var(--teal)">核B #${b2.num} ${b2.name}</span>` : ''}
+              ${bomb ? `<span class="horse-chip" style="border-color:var(--orange)">💣 #${bomb.num} ${bomb.name}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setSort(mode) {
+      sortMode = mode;
+      document.getElementById('sortWinBtn').classList.toggle('active', mode === 'win');
+      document.getElementById('sortEdgeBtn').classList.toggle('active', mode === 'edge');
+      renderOverview();
+    }
+
+    function renderOverview() {
+      const cr = getCurrentRace();
+      if (!cr) return;
+      const list = cr.runners || [];
+      const b1 = list.find(x => x.tag === 'BANKER') || list[0];
+      const b2 = list.find(x => x.tag === 'CORE2') || list[1];
+
+      document.getElementById('dualCoreGrid').innerHTML = [b1, b2].map((h, i) => h ? `
+        <div class="dual-card ${i === 1 ? 'sub' : ''}" onclick="openModal(${h.num})">
+          <div><span class="badge ${i === 0 ? 'b-gold' : 'b-teal'}">雙核 ${i === 0 ? 'A' : 'B'}</span><span class="dual-prob">${h.win}%</span></div>
+          <div class="dual-name">#${h.num} ${h.name}</div>
+          <div class="dual-meta">${h.jockey} / ${h.trainer} • ${h.draw}檔</div>
+          <div class="dual-meta" style="margin-top:4px">合理 ${h.fair} • 港池 <strong style="color:var(--text)">${h.hkOdds}</strong></div>
+        </div>
+      ` : '').join('');
+
+      const sorted = [...list].sort((a, b) => {
+        if (sortMode === 'win') return b.win - a.win;
+        return (b.hkOdds / b.fair) - (a.hkOdds / a.fair);
+      });
+
+      document.getElementById('runnerTable').innerHTML = sorted.map(r => {
+        let sig = '<span class="badge b-gray">配腳</span>';
+        if (r.tag === 'BANKER') sig = '<span class="badge b-gold">核A</span>';
+        if (r.tag === 'CORE2') sig = '<span class="badge b-teal">核B</span>';
+        if (r.tag === 'RED') sig = '<span class="badge b-red">🟥 紅牌</span>';
+        if (r.tag === 'BOMB') sig = '<span class="badge b-orange">💣 伏兵</span>';
+        return `
+          <div class="table-row" onclick="openModal(${r.num})">
+            <div>
+              <span class="num-pill">${r.num}</span><strong>${r.name}</strong>
+              <div style="font-size:10px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.weight || ''}磅 • ${r.jockey}</div>
+            </div>
+            <div style="text-align:right;font-weight:700">${r.win}%</div>
+            <div style="text-align:right;font-size:11px;color:var(--muted)">${r.hkOdds}/${r.ausOdds}</div>
+            <div style="text-align:right">${sig}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateBias() {
+      const rv = parseFloat(document.getElementById('railSlider').value);
+      const pv = parseFloat(document.getElementById('paceSlider').value);
+      document.getElementById('railVal').textContent = `欄邊偏差: ${rv >= 0 ? '+' : ''}${rv.toFixed(1)}`;
+      document.getElementById('paceVal').textContent = `步速偏差: ${pv >= 0 ? '+' : ''}${pv.toFixed(1)}`;
+      renderPace();
+    }
+
+    function renderPace() {
+      const cr = getCurrentRace();
+      if (!cr) return;
+      const list = cr.runners || [];
+      const zones = ['領放 / 前領', '跟前好位', '中置馬群', '後上 / 留後'];
+      const rv = parseFloat(document.getElementById('railSlider').value);
+      let html = `
+        <div class="pace-header ${rv < -1 ? 'hl' : ''}">外檔 9+</div>
+        <div class="pace-header">中檔 5–8</div>
+        <div class="pace-header ${rv > 1 ? 'hl' : ''}">內欄 1–4</div>
+      `;
+      zones.forEach((z, rIdx) => {
+        html += `<div class="pace-zone-label">${z}</div>`;
+        ['outer', 'mid', 'inner'].forEach(col => {
+          const cellList = list.filter(x => x.row === rIdx && x.col === col);
+          html += `<div class="pace-cell">` + cellList.map(x => `
+            <div class="p-horse ${x.tag === 'BANKER' ? 'banker' : ''} ${x.tag === 'CORE2' ? 'core2' : ''} ${x.tag === 'BOMB' ? 'longshot' : ''}" onclick="openModal(${x.num})">
+              <strong>#${x.num} ${x.name}</strong><br/>
+              <span style="color:var(--muted)">${x.draw}檔 • ${x.win}%</span>
+            </div>
+          `).join('') + `</div>`;
+        });
+      });
+      document.getElementById('paceMatrix').innerHTML = html;
+
+      const bySplit = [...list].sort((a, b) => a.splitTo - b.splitTo);
+      document.getElementById('splitList').innerHTML = bySplit.map(r => `
+        <div class="split-row" onclick="openModal(${r.num})" style="cursor:pointer">
+          <div>
+            <span class="num-pill">${r.num}</span><strong>${r.name}</strong>
+            <div style="font-size:11px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.style} • ${r.stamina}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${r.splitFrom.toFixed(2)} →</div>
+            <span class="split-time">${r.splitTo.toFixed(2)}s</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBetting() {
+      const cr = getCurrentRace();
+      if (!cr) return;
+      document.getElementById('betHeader').textContent = `R${cr.id} · Argon 5.9 $200 雙核注碼`;
+      if (cr.skip) {
+        document.getElementById('betList').innerHTML = `
+          <div class="bet-item" style="border-color:var(--red); background:var(--red-dim);">
+            <div><strong style="color:var(--red)">⛔ SKIP 觀望場（模組 17）</strong><div style="font-size:11px;color:var(--text);margin-top:3px;">${cr.note}</div></div>
+            <strong style="color:var(--red)">$0</strong>
+          </div>`;
+        return;
+      }
+
+      const list = cr.runners || [];
+      const kickRed = document.getElementById('redCardToggle').checked;
+      const b1 = list.find(x => x.tag === 'BANKER') || list[0];
+      const b2 = list.find(x => x.tag === 'CORE2') || list[1];
+      const red = list.find(x => x.tag === 'RED');
+      const leg3 = (!kickRed && red) ? red : (list.find(x => x.tag === 'LEG') || list.find(x => x !== b1 && x !== b2 && x.tag !== 'RED'));
+      const bomb = list.find(x => x.tag === 'BOMB') || list.find(x => x !== b1 && x !== b2 && x !== leg3);
+
+      const box3 = [b1, b2, leg3].filter(Boolean);
+      const trio4 = [...box3, ...(bomb && !box3.includes(bomb) ? [bomb] : [])];
+
+      document.getElementById('betList').innerHTML = `
+        <div class="bet-item">
+          <div><strong>3 駒 Box QP（位置 Q 複式）</strong><div style="font-size:11px;color:var(--muted)">${box3.map(h => `#${h.num} ${h.name}${h.tag === 'RED' ? '(紅牌)' : ''}`).join(' / ')} · $20 × 3 注</div></div>
+          <strong style="color:var(--teal)">$60</strong>
+        </div>
+        <div class="bet-item">
+          <div><strong>4 駒複式單 T（嵌入爆冷伏兵）</strong><div style="font-size:11px;color:var(--muted)">${trio4.map(h => `${h.tag === 'BOMB' ? '💣' : ''}#${h.num} ${h.name}`).join(' / ')} · $10 × 4 注</div></div>
+          <strong style="color:var(--teal)">$40</strong>
+        </div>
+        <div class="bet-item">
+          <div><strong>雙核各半注分散獨贏</strong><div style="font-size:11px;color:var(--muted)">#${b1?.num} ${b1?.name} ($40) + #${b2?.num} ${b2?.name} ($40)</div></div>
+          <strong style="color:var(--gold)">$80</strong>
+        </div>
+        <div class="bet-item">
+          <div><strong>雙核連贏 / 位置 Q 保險</strong><div style="font-size:11px;color:var(--muted)">#${b1?.num} - #${b2?.num} 互鎖</div></div>
+          <strong style="color:var(--teal)">$20</strong>
+        </div>
+        <div style="text-align:right;font-size:13px;font-weight:700;margin-top:6px;">總注碼：HK$200（無死膽雙核制）</div>
+      `;
+    }
+
+    function updateGateBadge() {
+      const checks = Array.from(document.querySelectorAll('.t15-gate'));
+      const n = checks.filter(c => c.checked).length;
+      const badge = document.getElementById('gateStatusBadge');
+      badge.textContent = n === 3 ? '✅ 3 / 3 通過' : `${n} / 3`;
+      badge.className = `badge ${n === 3 ? 'b-gold' : 'b-teal'}`;
+    }
+
+    async function copyTicket() {
+      const cr = getCurrentRace();
+      if (!cr) return;
+      if (cr.skip) {
+        showToast('本場為 SKIP 觀望場，不落注');
+        return;
+      }
+      const list = cr.runners || [];
+      const b1 = list.find(x => x.tag === 'BANKER') || list[0];
+      const b2 = list.find(x => x.tag === 'CORE2') || list[1];
+      const leg3 = list.find(x => x.tag === 'LEG');
+      const bomb = list.find(x => x.tag === 'BOMB');
+      const txt = `【${appData.meetingLabel} R${cr.id} · Argon 5.9 $200】\n獨贏：#${b1?.num} ${b1?.name} ($40) + #${b2?.num} ${b2?.name} ($40)\nBox QP ($20x3)：#${b1?.num} / #${b2?.num} / #${leg3?.num}\n單T ($10x4)：#${b1?.num} / #${b2?.num} / #${leg3?.num} / 💣#${bomb?.num}\nQ/QP 保險 ($20)：#${b1?.num} x #${b2?.num}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('📋 已複製本場 HK$200 注單');
+      } catch {
+        showToast('請長按複製注單');
+      }
+    }
+
+    function renderFootball() {
+      const el = document.getElementById('footballList');
+      const matches = appData.football || [];
+      el.innerHTML = matches.map(m => {
+        const confirmed = !!footballConfirmed[m.id];
+        return `
+          <div class="card">
+            <div class="card-title">
+              <span><span class="badge b-gray">${m.time} HKT</span>${m.match}</span>
+              <span class="badge ${confirmed ? 'b-teal' : 'b-gold'}">${confirmed ? '✅ 確認落注' : '⏳ 初盤觀察'}</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">${m.league} · ${m.pool} · <span class="badge b-gold">${m.tier}</span></div>
+            <div class="kpi-row">
+              <div class="kpi-box"><div class="kpi-label">選項 / 賠率</div><div class="kpi-val" style="font-size:13px;color:var(--gold)">${m.pick} @${m.odds}</div></div>
+              <div class="kpi-box"><div class="kpi-label">Edge α / +EV</div><div class="kpi-val" style="font-size:14px;color:var(--teal)">+${m.alpha}% / +${m.ev}%</div></div>
+              <div class="kpi-box"><div class="kpi-label">1/4 凱利建議</div><div class="kpi-val" style="font-size:14px">$${m.stake}</div></div>
+            </div>
+            <div style="font-size:12px; color:var(--text); background:var(--bg); padding:8px 10px; border-radius:8px; border:1px solid var(--border); line-height:1.45; margin-bottom:8px;">${m.note}</div>
+            <div class="gate-row" style="padding-bottom:0;">
+              <span>T-30 正選名單無爆冷輪換（GK/CB/#6/射手）</span>
+              <input type="checkbox" class="switch" ${confirmed ? 'checked' : ''} onchange="toggleFootball('${m.id}', this.checked)" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFootball(id, val) {
+      footballConfirmed[id] = val;
+      renderFootball();
+      showToast(val ? '✅ 已升級為「確認落注」' : '已切回「初盤觀察」');
+    }
+
+    function openModal(num) {
+      const cr = getCurrentRace();
+      const r = cr?.runners?.find(x => x.num === num);
+      if (!r) return;
+      const trend = r.trend || [r.hkOdds, r.hkOdds];
+      const max = Math.max(...trend), min = Math.min(...trend);
+      const pts = trend.map((v, i) => {
+        const x = (i / Math.max(1, trend.length - 1)) * 280 + 10;
+        const y = 65 - ((v - min) / (max - min || 1)) * 45;
+        return `${x},${y}`;
+      }).join(' ');
+
+      document.getElementById('modalBody').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+          <div>
+            <div style="font-size:18px;font-weight:800">#${r.num} ${r.name} <span style="font-size:12px;color:var(--muted)">${r.code || ''}</span></div>
+            <div style="font-size:12px;color:var(--muted)">${r.jockey} • ${r.trainer} • ${r.draw}檔 • ${r.weight || ''}磅</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:20px;font-weight:800;color:var(--teal)">${r.rating}</div>
+            <div style="font-size:10px;color:var(--muted)">綜合評分</div>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--bg);margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">綜合評分加減拆解（100.0 基準）</div>
+          ${(r.adj || []).map(([lbl, val]) => `
+            <div class="bar-row">
+              <span style="color:var(--muted)">${lbl}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.abs(val) * 10)}%;background:${val >= 0 ? 'var(--teal)' : 'var(--red)'}"></div></div>
+              <strong style="text-align:right;color:${val >= 0 ? 'var(--teal)' : 'var(--red)'}">${val >= 0 ? '+' : ''}${val.toFixed(2)}</strong>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card" style="background:var(--bg);margin-bottom:10px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">港池獨贏落飛走勢（最新 ${r.hkOdds} 倍 · 合理 ${r.fair} 倍）</div>
+          <svg viewBox="0 0 300 80" width="100%" height="80">
+            <polyline fill="none" stroke="#4fd1c5" stroke-width="2.5" points="${pts}" />
+          </svg>
+        </div>
+
+        <div class="card" style="background:var(--bg);margin-bottom:12px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">董事報告與 Argon 5.9 備註</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.5">${r.exc}</div>
+        </div>
+
+        <button class="btn-primary" onclick="closeModal()">關閉</button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    syncCloud(false);
+  </script>
 </body>
 </html>
