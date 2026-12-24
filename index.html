@@ -482,15 +482,11 @@
     <div class="brand-row">
       <div class="brand">
         <span class="logo-mark">⚡</span>
-        <span class="meet-pill" id="meetPill">跑馬地 2026-12-23 (C+3)</span>
+        <span class="meet-pill" id="meetPill">載入 HKJC 中文排位中...</span>
       </div>
       <div class="top-right">
-        <label class="live-badge gold" title="直接匯入任何 Argon 5.9 Excel (.xlsx) 檔案">
-          📂 匯入 Excel
-          <input type="file" id="xlsxUpload" accept=".xlsx,.xls" style="display:none" onchange="handleExcelUpload(event)" />
-        </label>
-        <button class="live-badge" onclick="syncCloud(true)" title="同步雲端最新賽日">
-          <span class="live-dot"></span>同步
+        <button class="live-badge" onclick="syncCloud(true)" title="同步 HKJC 最新自動更新排位表">
+          <span class="live-dot"></span>HKJC 自動同步
         </button>
       </div>
     </div>
@@ -502,14 +498,14 @@
     <!-- TAB 1: 全卡 -->
     <section id="tab-card" class="hidden">
       <div class="card">
-        <h3 class="card-title"><span id="allCardTitle">全卡一頁總覽</span><span class="badge b-teal" id="sourceFileBadge">Argon 5.9</span></h3>
+        <h3 class="card-title"><span id="allCardTitle">全卡一頁總覽</span><span class="badge b-teal" id="sourceFileBadge">HKJC 自動同步</span></h3>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:10px; line-height:1.45;" id="autoSyncMeta">
+          每日排位公佈後自動從香港賽馬會官方中文網更新（無需手動匯入）
+        </div>
         <div class="kpi-row" id="allCardKpis"></div>
         <div style="display:flex; gap:8px;">
-          <label class="btn-primary" style="text-align:center; background:var(--gold); cursor:pointer;">
-            📂 匯入新賽日 Excel (.xlsx)
-            <input type="file" accept=".xlsx,.xls" style="display:none" onchange="handleExcelUpload(event)" />
-          </label>
-          <button class="btn-primary" onclick="window.print()">列印 / PDF</button>
+          <button class="btn-primary" onclick="syncCloud(true)">🔄 檢查最新排位更新</button>
+          <button class="btn-primary" style="background:var(--surface-2); color:var(--text); border:1px solid var(--border);" onclick="window.print()">列印 / PDF</button>
         </div>
       </div>
       <div id="allCardList"></div>
@@ -890,11 +886,14 @@
 
     function renderRaceStrip() {
       const strip = document.getElementById('raceStrip');
-      strip.innerHTML = appData.races.map(r => `
-        <button class="race-btn ${r.id === activeRaceId ? 'active' : ''} ${r.skip ? 'skip-btn' : (r.grade === 'A' ? 'grade-a' : '')}" onclick="selectRace(${r.id})">
-          R${r.id}<span>${r.skip ? 'SKIP' : (r.grade || r.track)}</span>
+      strip.innerHTML = appData.races.map(r => {
+        const isA = !r.skip && String(r.grade || '').includes('A');
+        const shortTag = r.skip ? 'SKIP' : (isA ? 'A★' : (String(r.grade || '').includes('B') ? 'B' : r.track));
+        return `
+        <button class="race-btn ${r.id === activeRaceId ? 'active' : ''} ${r.skip ? 'skip-btn' : (isA ? 'grade-a' : '')} ${r.track === 'AWT' ? 'awt' : ''}" onclick="selectRace(${r.id})">
+          R${r.id}<span>${shortTag}</span>
         </button>
-      `).join('');
+      `}).join('');
       const cr = getCurrentRace();
       if (!cr) return;
       document.getElementById('infoBar').innerHTML =
@@ -924,13 +923,17 @@
     function renderAllCards() {
       const total = appData.races.length;
       const playable = appData.races.filter(r => !r.skip).length;
-      const vetCnt = (appData.vetDisclosures || []).length;
+      const aCount = appData.races.filter(r => !r.skip && String(r.grade || '').includes('A')).length;
       document.getElementById('allCardTitle').textContent = `${appData.meetingLabel} 全卡總覽`;
-      document.getElementById('sourceFileBadge').textContent = appData.sourceFile || 'Argon 5.9';
+      document.getElementById('sourceFileBadge').textContent = appData.oddsMode || 'HKJC 自動同步';
+      const metaEl = document.getElementById('autoSyncMeta');
+      if (metaEl) {
+        metaEl.innerHTML = `最後自動更新：<strong>${appData.updatedAt || '--'}</strong> ｜ 來源：${appData.sourceFile || 'HKJC 中文排位表'}（每日 14:30 及開賽日 10:00 自動抓取，免手動匯入）`;
+      }
       document.getElementById('allCardKpis').innerHTML = `
         <div class="kpi-box"><div class="kpi-label">總場次</div><div class="kpi-val">${total} 場</div></div>
-        <div class="kpi-box"><div class="kpi-label">可博強場</div><div class="kpi-val" style="color:var(--gold)">${playable} 場</div></div>
-        <div class="kpi-box"><div class="kpi-label">獸醫披露</div><div class="kpi-val" style="color:var(--red)">${vetCnt} 駒</div></div>
+        <div class="kpi-box"><div class="kpi-label">A級重心</div><div class="kpi-val" style="color:var(--gold)">${aCount} 場</div></div>
+        <div class="kpi-box"><div class="kpi-label">可博場次</div><div class="kpi-val" style="color:var(--teal)">${playable} 場</div></div>
       `;
 
       document.getElementById('allCardList').innerHTML = appData.races.map(r => {
@@ -941,9 +944,9 @@
           <div class="card" style="cursor:pointer" onclick="selectRace(${r.id}); switchTab('overview');">
             <div class="card-title">
               <span><span class="badge b-gray">R${r.id} ${r.time}</span>${r.name} · ${r.cls} ${r.dist}</span>
-              <span>${r.skip ? '<span class="badge b-red">⛔ SKIP</span>' : `<span class="badge b-gold">評級 ${r.grade}</span>`}</span>
+              <span>${r.skip ? '<span class="badge b-red">⛔ SKIP</span>' : `<span class="badge b-gold">${r.grade}</span>`}</span>
             </div>
-            <div style="font-size:11px; color:var(--muted); margin-bottom:5px;">步速：${r.pace} (PPI ${r.ppi}) • 預測最快：#${b1?.num} ${b1?.name} (${b1?.projTime})</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:5px;">${r.surface} • 步速：${r.pace} (PPI ${r.ppi}) • 預測最快：#${b1?.num} ${b1?.name} (${b1?.projTime})</div>
             <div class="chip-row">
               ${b1 ? `<span class="horse-chip" style="border-color:var(--gold)">核A #${b1.num} ${b1.name}</span>` : ''}
               ${b2 ? `<span class="horse-chip" style="border-color:var(--teal)">核B #${b2.num} ${b2.name}</span>` : ''}
@@ -998,12 +1001,13 @@
         if (r.tag === 'RED') sig = '<span class="badge b-red">🟥 紅牌</span>';
         if (r.tag === 'BOMB') sig = '<span class="badge b-orange">💣 伏兵</span>';
         const vetTag = r.vet ? '<span class="badge b-red">🏥</span>' : '';
+        const gearTxt = r.gear ? ` • ${r.gear}` : '';
         const evColor = r.ev >= 0 ? 'var(--teal)' : 'var(--muted)';
         return `
           <div class="table-row" onclick="openModal(${r.num})">
             <div>
               <span class="num-pill">${r.num}</span><strong>${r.name}</strong> ${vetTag}
-              <div style="font-size:10px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.weight}磅 • ${r.jockey} • ${r.style}</div>
+              <div style="font-size:10px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.weight}磅 • ${r.jockey} • ${r.style}${gearTxt}</div>
             </div>
             <div style="text-align:right;font-variant-numeric:tabular-nums;">
               <div style="font-weight:700">${r.win}%</div>
@@ -1040,7 +1044,6 @@
       if (!cr) return;
       const list = cr.runners || [];
 
-      // Pace Pressure Index KPIs
       const fastestFinish = [...list].sort((a, b) => a.projSec - b.projSec)[0];
       const fastestL200 = [...list].sort((a, b) => a.splitTo - b.splitTo)[0];
       const ppi = cr.ppi ?? 35;
@@ -1056,7 +1059,6 @@
         <div class="kpi-box"><div class="kpi-label">最快末200m</div><div class="kpi-val" style="color:var(--gold);font-size:13px;">${fastestL200?.splitTo?.toFixed(2) || '--'}s</div></div>
       `;
 
-      // Running Speed & Sectional Table
       const sortedSpeed = [...list].sort((a, b) => {
         if (speedSortMode === 'finish') return a.projSec - b.projSec;
         if (speedSortMode === 'l200') return a.splitTo - b.splitTo;
@@ -1064,11 +1066,12 @@
       });
       document.getElementById('splitList').innerHTML = sortedSpeed.map(r => {
         const vsColor = r.vsStd <= 0 ? 'var(--teal)' : 'var(--muted)';
+        const bestTxt = (r.bestTime && r.bestTime !== '-') ? `最佳 ${r.bestTime}` : '新距離';
         return `
           <div class="split-row" onclick="openModal(${r.num})">
             <div>
               <span class="num-pill">${r.num}</span><strong>${r.name}</strong>
-              <div style="font-size:10px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.style} • ${r.stamina}</div>
+              <div style="font-size:10px;color:var(--muted);padding-left:28px">${r.draw}檔 • ${r.style} • ${bestTxt}</div>
             </div>
             <div style="text-align:right;font-variant-numeric:tabular-nums;">
               <strong>${r.earlySpeed}</strong>

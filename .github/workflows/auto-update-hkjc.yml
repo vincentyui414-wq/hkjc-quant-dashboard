@@ -1,0 +1,54 @@
+name: Auto-Update HKJC Chinese Racecard
+
+on:
+  schedule:
+    # 14:30 HKT daily (06:30 UTC) — catches newly published HKJC declarations (排位表)
+    - cron: '30 6 * * *'
+    # 10:00 HKT Wed / Sat / Sun (02:00 UTC) — race-day morning check (退出/易配更新)
+    - cron: '0 2 * * 3,6,0'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '指定賽馬日期 YYYY/MM/DD（留空則自動偵測下一賽馬日）'
+        required: false
+        default: ''
+      venue:
+        description: '馬場 ST（沙田）或 HV（跑馬地）（留空則自動偵測）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  update-racecard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch HKJC Chinese racecard & run Argon 5.9 model
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ] && [ -n "${{ github.event.inputs.venue }}" ]; then
+            python3 scripts/update_hkjc_zh.py --date "${{ github.event.inputs.date }}" --venue "${{ github.event.inputs.venue }}"
+          else
+            python3 scripts/update_hkjc_zh.py
+          fi
+
+      - name: Commit and push updated data/today.json
+        run: |
+          git config user.name "HKJC Auto-Bot"
+          git config user.email "actions@github.com"
+          if git diff --quiet data/today.json; then
+            echo "No changes in data/today.json"
+            exit 0
+          fi
+          MEETING=$(python3 -c 'import json; d=json.load(open("data/today.json", encoding="utf-8")); print(d.get("meetingLabel", "HKJC"))')
+          git add data/today.json
+          git commit -m "auto: 更新 HKJC 中文排位表與 Argon 5.9 分析 (${MEETING})"
+          git push
