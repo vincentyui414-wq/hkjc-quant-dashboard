@@ -7,7 +7,7 @@
   "meetingDate": "2027-01-01",
   "meetingLabel": "沙田 2027-01-01 (B+2欄)",
   "going": "好地",
-  "updatedAt": "2026-12-31 15:41 HKT",
+  "updatedAt": "2027-01-01 15:41 HKT",
   "planA": [
     {
       "plan": "方案 A",
@@ -135,13 +135,13 @@
   ],
   "trackBias": [
     {
-      "dist": "1000米 (沙田草地 B+2)",
+      "dist": "1400米 (沙田草地 B+2)",
       "samples": 180,
-      "innerWin": 6.2,
-      "outerWin": 12.6,
-      "ratio": 0.49,
-      "races": "R1, R5",
-      "rule": "沙田直路外欄（10–14檔）明顯佔優，但內檔極輕磅（≤118磅）具保護力"
+      "innerWin": 10.4,
+      "outerWin": 7.6,
+      "ratio": 1.37,
+      "races": "R1, R7, R8, R11",
+      "rule": "沙田草地 B+2 1400米走位均衡，1–4 檔省位小勝外檔，直路後勁決定勝負"
     },
     {
       "dist": "1200米 (沙田草地 B+2)",
@@ -171,13 +171,13 @@
       "rule": "沙田草地 B+2 2000米走位均衡，1–4 檔省位小勝外檔，直路後勁決定勝負"
     },
     {
-      "dist": "1400米 (沙田草地 B+2)",
+      "dist": "1000米 (沙田草地 B+2)",
       "samples": 180,
-      "innerWin": 10.4,
-      "outerWin": 7.6,
-      "ratio": 1.37,
-      "races": "R7, R8, R11",
-      "rule": "沙田草地 B+2 1400米走位均衡，1–4 檔省位小勝外檔，直路後勁決定勝負"
+      "innerWin": 6.2,
+      "outerWin": 12.6,
+      "ratio": 0.49,
+      "races": "R5",
+      "rule": "沙田直路外欄（10–14檔）明顯佔優，但內檔極輕磅（≤118磅）具保護力"
     }
   ],
   "vetDisclosures": [],
@@ -206,921 +206,63 @@
   "races": [
     {
       "id": 1,
-      "time": "12:30",
+      "time": "15:40",
       "track": "B+2",
-      "dist": "1000m",
-      "distNum": 1000,
-      "cls": "第五班",
-      "name": "白樺讓賽",
+      "dist": "1400m",
+      "distNum": 1400,
+      "cls": "第四班",
+      "name": "彩園讓賽",
       "surface": "沙田草地 B+2",
-      "pace": "快步速",
-      "ppi": 79,
-      "ppiLabel": "快步速 (利中後置後上)",
-      "leadersCount": 2,
-      "pressersCount": 3,
+      "pace": "標準步速",
+      "ppi": 54,
+      "ppiLabel": "標準步速 (實力與走位並重)",
+      "leadersCount": 0,
+      "pressersCount": 4,
       "grade": "⛔ SKIP 觀望",
       "skip": true,
-      "note": "評級: ⛔ SKIP 觀望 ｜ 步速: 快步速 (PPI 79) ｜ 獎金: $875,000, ｜ 3駒Box QP: #8 增旺 / #12 藍爵爺 / #10 果然僥倖 ｜ M23 伏兵: #1 鄉村樂韻 (12.7x)",
+      "note": "評級: ⛔ SKIP 觀望 ｜ 步速: 標準步速 (PPI 54) ｜ 獎金: $1,170,000, ｜ 3駒Box QP: #3 熱氣球 / #1 愛馬心 / #12 好運年 ｜ M23 伏兵: #2 超拍檔 (15.2x)",
       "runners": [
         {
           "num": 1,
-          "name": "鄉村樂韻",
-          "code": "H436",
-          "draw": 9,
-          "weight": 128,
-          "weightDecl": 135,
-          "jockey": "袁幸堯 (-7)",
-          "trainer": "蔡約翰",
-          "officialRating": 40,
-          "ratingDelta": 1,
-          "recent": "2/3/1/8/5/10",
-          "bestTime": "0.57.25",
-          "gear": "E",
-          "daysSinceLast": 177,
-          "cdRec": "評40(+1) · 6歲閹",
-          "win": 7.8,
-          "place": 23.4,
-          "fair": 12.8,
-          "hkOdds": 12.7,
-          "ausOdds": 11.9,
-          "ev": -1.3,
-          "rating": 101.1,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 52,
-          "projTime": "56.89",
-          "projSec": 56.89,
-          "vsStd": -0.11,
-          "l400": 22.39,
-          "splitFrom": 11.37,
-          "splitTo": 11.02,
-          "tag": "BOMB",
-          "stamina": "強勁後追",
-          "exc": "💣M23伏兵 | 最佳:0.57.25 | 久休復出(177日) | 配備:E",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -0.26
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              0.5
-            ],
-            [
-              "騎練實力與配備/體能",
-              -0.51
-            ]
-          ],
-          "trend": [
-            13.5,
-            13.2,
-            13.0,
-            12.8,
-            12.7,
-            12.7,
-            12.7
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 2,
-          "name": "摯友心得",
-          "code": "K263",
-          "draw": 3,
-          "weight": 134,
-          "weightDecl": 134,
-          "jockey": "奧爾民",
-          "trainer": "桂福特",
-          "officialRating": 39,
-          "ratingDelta": 0,
-          "recent": "10/1/11/8/7/5",
-          "bestTime": "0.57.08",
-          "gear": "CP",
-          "daysSinceLast": 54,
-          "cdRec": "評39(+0) · 6歲閹",
-          "win": 5.8,
-          "place": 17.5,
-          "fair": 17.2,
-          "hkOdds": 14.1,
-          "ausOdds": 13.3,
-          "ev": -18.5,
-          "rating": 99.5,
-          "style": "領放",
-          "col": "inner",
-          "row": 0,
-          "earlySpeed": 70,
-          "projTime": "56.94",
-          "projSec": 56.94,
-          "vsStd": -0.06,
-          "l400": 23.29,
-          "splitFrom": 11.46,
-          "splitTo": 11.83,
-          "tag": "LEG",
-          "stamina": "均速維持",
-          "exc": "最佳:0.57.08 | 配備:CP",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -0.5
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              -1.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -1.14
-            ],
-            [
-              "騎練實力與配備/體能",
-              -0.02
-            ]
-          ],
-          "trend": [
-            14.9,
-            14.7,
-            14.4,
-            14.2,
-            14.1,
-            14.1,
-            14.1
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 3,
-          "name": "龍之尊",
-          "code": "K462",
+          "name": "愛馬心",
+          "code": "L220",
           "draw": 8,
-          "weight": 133,
-          "weightDecl": 133,
-          "jockey": "艾兆禮",
-          "trainer": "游達榮",
-          "officialRating": 38,
-          "ratingDelta": -2,
-          "recent": "12/5/6/13/10/10",
-          "bestTime": "-",
-          "gear": "B",
-          "daysSinceLast": 12,
-          "cdRec": "評38(-2) · 5歲閹",
-          "win": 5.8,
-          "place": 17.5,
-          "fair": 17.2,
-          "hkOdds": 15.3,
-          "ausOdds": 14.4,
-          "ev": -11.6,
-          "rating": 99.5,
-          "style": "居中",
-          "col": "mid",
-          "row": 2,
-          "earlySpeed": 55,
-          "projTime": "57.14",
-          "projSec": 57.14,
-          "vsStd": 0.14,
-          "l400": 22.43,
-          "splitFrom": 11.39,
-          "splitTo": 11.04,
-          "tag": "LEG",
-          "stamina": "強勁後追",
-          "exc": "新距離/初出 | 配備:B",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -2.07
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -1.0
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.73
-            ]
-          ],
-          "trend": [
-            16.2,
-            15.9,
-            15.6,
-            15.5,
-            15.3,
-            15.3,
-            15.3
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 4,
-          "name": "幸運二十",
-          "code": "K392",
-          "draw": 6,
           "weight": 132,
-          "weightDecl": 132,
-          "jockey": "金誠剛",
-          "trainer": "丁冠豪",
-          "officialRating": 37,
-          "ratingDelta": -3,
-          "recent": "14/12/10/11/12/6",
-          "bestTime": "0.57.20",
-          "gear": "B-/PC1",
-          "daysSinceLast": 40,
-          "cdRec": "評37(-3) · 5歲閹",
-          "win": 4.9,
-          "place": 14.9,
-          "fair": 20.4,
-          "hkOdds": 18.0,
-          "ausOdds": 16.9,
-          "ev": -11.9,
-          "rating": 98.6,
-          "style": "跟前",
-          "col": "mid",
-          "row": 1,
-          "earlySpeed": 63,
-          "projTime": "57.03",
-          "projSec": 57.03,
-          "vsStd": 0.03,
-          "l400": 22.93,
-          "splitFrom": 11.28,
-          "splitTo": 11.65,
-          "tag": "BOMB",
-          "stamina": "貫注到底",
-          "exc": "💣M23伏兵 | 最佳:0.57.20 | 配備變動(B-/PC1)",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -2.61
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.86
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.44
-            ]
-          ],
-          "trend": [
-            19.1,
-            18.7,
-            18.4,
-            18.2,
-            18.0,
-            18.0,
-            18.0
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 5,
-          "name": "威威神駒",
-          "code": "K565",
-          "draw": 4,
-          "weight": 131,
-          "weightDecl": 131,
-          "jockey": "梁家俊",
-          "trainer": "韋達",
-          "officialRating": 36,
-          "ratingDelta": -2,
-          "recent": "12/11/8/8/13/9",
-          "bestTime": "-",
-          "gear": "SR-/B2/TT",
-          "daysSinceLast": 37,
-          "cdRec": "評36(-2) · 4歲閹",
-          "win": 5.2,
-          "place": 15.7,
-          "fair": 19.2,
-          "hkOdds": 17.1,
-          "ausOdds": 16.1,
-          "ev": -11.5,
-          "rating": 98.9,
-          "style": "跟前",
-          "col": "inner",
-          "row": 1,
-          "earlySpeed": 64,
-          "projTime": "57.14",
-          "projSec": 57.14,
-          "vsStd": 0.14,
-          "l400": 22.93,
-          "splitFrom": 11.28,
-          "splitTo": 11.65,
-          "tag": "BOMB",
-          "stamina": "貫注到底",
-          "exc": "💣M23伏兵 | 新距離/初出 | 配備變動(SR-/B2/TT)",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -2.59
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.72
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.95
-            ]
-          ],
-          "trend": [
-            18.1,
-            17.8,
-            17.4,
-            17.3,
-            17.1,
-            17.1,
-            17.1
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 6,
-          "name": "辣得金",
-          "code": "J087",
-          "draw": 2,
-          "weight": 131,
-          "weightDecl": 131,
-          "jockey": "蔡明紹",
-          "trainer": "巫偉傑",
-          "officialRating": 36,
-          "ratingDelta": -1,
-          "recent": "4/8/9/5/1/6",
-          "bestTime": "0.57.32",
-          "gear": "H/CP1/TT",
-          "daysSinceLast": 16,
-          "cdRec": "評36(-1) · 6歲閹",
-          "win": 7.9,
-          "place": 23.8,
-          "fair": 12.7,
-          "hkOdds": 10.3,
-          "ausOdds": 9.7,
-          "ev": -18.4,
-          "rating": 101.2,
-          "style": "領放",
-          "col": "inner",
-          "row": 0,
-          "earlySpeed": 68,
-          "projTime": "56.96",
-          "projSec": 56.96,
-          "vsStd": -0.04,
-          "l400": 23.25,
-          "splitFrom": 11.44,
-          "splitTo": 11.81,
-          "tag": "LEG",
-          "stamina": "均速維持",
-          "exc": "最佳:0.57.32 | 配備變動(H/CP1/TT)",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -0.01
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              -1.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.72
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.97
-            ]
-          ],
-          "trend": [
-            10.9,
-            10.7,
-            10.5,
-            10.4,
-            10.3,
-            10.3,
-            10.3
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 7,
-          "name": "領航多財",
-          "code": "L101",
-          "draw": 11,
-          "weight": 128,
-          "weightDecl": 130,
-          "jockey": "鍾易禮 (-2)",
+          "weightDecl": 134,
+          "jockey": "周俊樂 (-2)",
           "trainer": "鄭俊偉",
-          "officialRating": 35,
-          "ratingDelta": -4,
-          "recent": "12/13/12/11/12/13",
-          "bestTime": "0.58.23",
-          "gear": "B-/TT",
-          "daysSinceLast": 30,
-          "cdRec": "評35(-4) · 4歲閹",
-          "win": 4.2,
-          "place": 12.9,
-          "fair": 23.8,
-          "hkOdds": 22.7,
-          "ausOdds": 21.3,
-          "ev": -4.2,
-          "rating": 97.8,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 47,
-          "projTime": "57.58",
-          "projSec": 57.58,
-          "vsStd": 0.58,
-          "l400": 22.48,
-          "splitFrom": 11.42,
-          "splitTo": 11.06,
-          "tag": "BOMB",
-          "stamina": "強勁後追",
-          "exc": "💣M23伏兵 | 最佳:0.58.23 | 配備變動(B-/TT)",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -6.3
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              2.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.3
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.46
-            ]
-          ],
-          "trend": [
-            24.1,
-            23.6,
-            23.2,
-            22.9,
-            22.7,
-            22.7,
-            22.7
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 8,
-          "name": "增旺",
-          "code": "K148",
-          "draw": 10,
-          "weight": 128,
-          "weightDecl": 128,
-          "jockey": "艾道拿",
-          "trainer": "賀賢",
-          "officialRating": 33,
-          "ratingDelta": -1,
-          "recent": "3/9/4/6/11/5",
-          "bestTime": "-",
-          "gear": "TT",
-          "daysSinceLast": 16,
-          "cdRec": "評33(-1) · 5歲閹",
-          "win": 11.7,
-          "place": 34.5,
-          "fair": 8.5,
-          "hkOdds": 5.8,
-          "ausOdds": 5.5,
-          "ev": -32.2,
-          "rating": 103.3,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 47,
-          "projTime": "56.91",
-          "projSec": 56.91,
-          "vsStd": -0.09,
-          "l400": 22.34,
-          "splitFrom": 11.35,
-          "splitTo": 10.99,
-          "tag": "BANKER",
-          "stamina": "強勁後追",
-          "exc": "⭐核A·BoxQP | 新距離/初出 | 配備:TT",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -0.79
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              2.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.3
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.81
-            ]
-          ],
-          "trend": [
-            6.1,
-            6.0,
-            5.9,
-            5.9,
-            5.8,
-            5.8,
-            5.8
-          ],
-          "isBoxQP": true
-        },
-        {
-          "num": 9,
-          "name": "紅衣財神",
-          "code": "K423",
-          "draw": 5,
-          "weight": 127,
-          "weightDecl": 127,
-          "jockey": "何澤堯",
-          "trainer": "羅富全",
-          "officialRating": 32,
-          "ratingDelta": -4,
-          "recent": "9/11/11/8/14/11",
-          "bestTime": "0.56.94",
+          "officialRating": 58,
+          "ratingDelta": 0,
+          "recent": "4/12/1/3/9/10",
+          "bestTime": "1.21.32",
           "gear": "",
-          "daysSinceLast": 181,
-          "cdRec": "評32(-4) · 4歲閹",
-          "win": 4.9,
-          "place": 14.9,
-          "fair": 20.4,
-          "hkOdds": 14.0,
-          "ausOdds": 13.2,
-          "ev": -31.5,
-          "rating": 98.6,
-          "style": "跟前",
-          "col": "mid",
-          "row": 1,
-          "earlySpeed": 57,
-          "projTime": "56.82",
-          "projSec": 56.82,
-          "vsStd": -0.18,
-          "l400": 22.93,
-          "splitFrom": 11.28,
-          "splitTo": 11.65,
-          "tag": "LEG",
-          "stamina": "貫注到底",
-          "exc": "最佳:0.56.94 | 久休復出(181日)",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -2.38
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              -0.16
-            ],
-            [
-              "騎練實力與配備/體能",
-              0.07
-            ]
-          ],
-          "trend": [
-            14.8,
-            14.6,
-            14.3,
-            14.1,
-            14.0,
-            14.0,
-            14.0
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 10,
-          "name": "果然僥倖",
-          "code": "H252",
-          "draw": 13,
-          "weight": 123,
-          "weightDecl": 123,
-          "jockey": "黎應揚",
-          "trainer": "蘇偉賢",
-          "officialRating": 28,
-          "ratingDelta": 0,
-          "recent": "10/2/7/3/3/12",
-          "bestTime": "-",
-          "gear": "B/H/TT",
-          "daysSinceLast": 3,
-          "cdRec": "評28(+0) · 7歲閹",
-          "win": 11.3,
-          "place": 33.3,
-          "fair": 8.8,
-          "hkOdds": 8.5,
-          "ausOdds": 8.0,
-          "ev": -4.3,
-          "rating": 103.1,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 55,
-          "projTime": "56.86",
-          "projSec": 56.86,
-          "vsStd": -0.14,
-          "l400": 22.34,
-          "splitFrom": 11.35,
-          "splitTo": 10.99,
-          "tag": "LEG",
-          "stamina": "強勁後追",
-          "exc": "⭐BoxQP | 新距離/初出 | 配備:B/H/TT",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              0.11
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              2.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              0.4
-            ],
-            [
-              "騎練實力與配備/體能",
-              -0.47
-            ]
-          ],
-          "trend": [
-            9.0,
-            8.8,
-            8.7,
-            8.6,
-            8.5,
-            8.5,
-            8.5
-          ],
-          "isBoxQP": true
-        },
-        {
-          "num": 11,
-          "name": "建測精英",
-          "code": "K198",
-          "draw": 7,
-          "weight": 122,
-          "weightDecl": 122,
-          "jockey": "紀仁安",
-          "trainer": "黎昭昇",
-          "officialRating": 27,
-          "ratingDelta": 0,
-          "recent": "6/2/11/2/7/10",
-          "bestTime": "0.57.34",
-          "gear": "TT",
-          "daysSinceLast": 61,
-          "cdRec": "評27(+0) · 6歲閹",
-          "win": 5.8,
-          "place": 17.5,
-          "fair": 17.2,
-          "hkOdds": 15.3,
-          "ausOdds": 14.4,
-          "ev": -11.6,
-          "rating": 99.5,
+          "daysSinceLast": 19,
+          "cdRec": "評58(+0) · 4歲閹",
+          "win": 12.0,
+          "place": 35.3,
+          "fair": 8.3,
+          "hkOdds": 7.6,
+          "ausOdds": 7.1,
+          "ev": -9.1,
+          "rating": 103.9,
           "style": "居中",
           "col": "mid",
           "row": 2,
-          "earlySpeed": 45,
-          "projTime": "56.94",
-          "projSec": 56.94,
-          "vsStd": -0.06,
-          "l400": 22.43,
-          "splitFrom": 11.39,
-          "splitTo": 11.04,
-          "tag": "BOMB",
-          "stamina": "強勁後追",
-          "exc": "💣M23伏兵 | 最佳:0.57.34 | 配備:TT",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -1.02
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              0.0
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              0.54
-            ],
-            [
-              "騎練實力與配備/體能",
-              -0.47
-            ]
-          ],
-          "trend": [
-            16.2,
-            15.9,
-            15.6,
-            15.5,
-            15.3,
-            15.3,
-            15.3
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 12,
-          "name": "藍爵爺",
-          "code": "J448",
-          "draw": 14,
-          "weight": 115,
-          "weightDecl": 117,
-          "jockey": "巫顯東 (-2)",
-          "trainer": "徐雨石",
-          "officialRating": 22,
-          "ratingDelta": -3,
-          "recent": "10/14/7/8/7/5",
-          "bestTime": "0.56.43",
-          "gear": "TT2",
-          "daysSinceLast": 51,
-          "cdRec": "評22(-3) · 6歲閹",
-          "win": 11.5,
-          "place": 33.9,
-          "fair": 8.7,
-          "hkOdds": 8.4,
-          "ausOdds": 7.9,
-          "ev": -3.7,
-          "rating": 103.2,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 52,
-          "projTime": "56.19",
-          "projSec": 56.19,
-          "vsStd": -0.81,
-          "l400": 22.34,
-          "splitFrom": 11.35,
-          "splitTo": 10.99,
+          "earlySpeed": 47,
+          "projTime": "1:21.53",
+          "projSec": 81.53,
+          "vsStd": -0.52,
+          "l400": 22.9,
+          "splitFrom": 11.63,
+          "splitTo": 11.27,
           "tag": "CORE2",
           "stamina": "強勁後追",
-          "exc": "⭐核B·BoxQP | 最佳:0.56.43 | 配備:TT2",
+          "exc": "⭐核B·BoxQP | 最佳:1.21.32",
           "vet": null,
           "adj": [
             [
               "近績與最佳時間速度",
-              0.98
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              2.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              1.52
-            ],
-            [
-              "騎練實力與配備/體能",
-              -1.0
-            ]
-          ],
-          "trend": [
-            8.9,
-            8.7,
-            8.6,
-            8.5,
-            8.4,
-            8.4,
-            8.4
-          ],
-          "isBoxQP": true
-        },
-        {
-          "num": 13,
-          "name": "不勞而獲",
-          "code": "K377",
-          "draw": 12,
-          "weight": 115,
-          "weightDecl": 115,
-          "jockey": "楊明綸",
-          "trainer": "葉楚航",
-          "officialRating": 19,
-          "ratingDelta": -2,
-          "recent": "5/13/9/8/11/6",
-          "bestTime": "0.56.35",
-          "gear": "TT",
-          "daysSinceLast": 26,
-          "cdRec": "評19(-2) · 5歲閹",
-          "win": 9.5,
-          "place": 28.4,
-          "fair": 10.5,
-          "hkOdds": 10.1,
-          "ausOdds": 9.5,
-          "ev": -3.7,
-          "rating": 102.2,
-          "style": "居中",
-          "col": "outer",
-          "row": 2,
-          "earlySpeed": 52,
-          "projTime": "56.19",
-          "projSec": 56.19,
-          "vsStd": -0.81,
-          "l400": 22.37,
-          "splitFrom": 11.36,
-          "splitTo": 11.01,
-          "tag": "LEG",
-          "stamina": "強勁後追",
-          "exc": "最佳:0.56.35 | 配備:TT",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              0.32
-            ],
-            [
-              "B+2 檔位與跑道偏差",
-              2.4
-            ],
-            [
-              "負磅與減磅/泥地紅利",
-              1.52
-            ],
-            [
-              "騎練實力與配備/體能",
-              -0.77
-            ]
-          ],
-          "trend": [
-            10.7,
-            10.5,
-            10.3,
-            10.2,
-            10.1,
-            10.1,
-            10.1
-          ],
-          "isBoxQP": false
-        },
-        {
-          "num": 14,
-          "name": "千杯",
-          "code": "J482",
-          "draw": 1,
-          "weight": 115,
-          "weightDecl": 115,
-          "jockey": "田泰安",
-          "trainer": "告東尼",
-          "officialRating": 17,
-          "ratingDelta": -2,
-          "recent": "7/10/5/9/5/6",
-          "bestTime": "0.59.15",
-          "gear": "TT",
-          "daysSinceLast": 16,
-          "cdRec": "評17(-2) · 6歲閹",
-          "win": 3.8,
-          "place": 11.8,
-          "fair": 26.3,
-          "hkOdds": 16.5,
-          "ausOdds": 15.5,
-          "ev": -36.5,
-          "rating": 97.3,
-          "style": "居中",
-          "col": "inner",
-          "row": 2,
-          "earlySpeed": 54,
-          "projTime": "57.95",
-          "projSec": 57.95,
-          "vsStd": 0.95,
-          "l400": 22.49,
-          "splitFrom": 11.42,
-          "splitTo": 11.07,
-          "tag": "LEG",
-          "stamina": "強勁後追",
-          "exc": "最佳:0.59.15 | 配備:TT",
-          "vet": null,
-          "adj": [
-            [
-              "近績與最佳時間速度",
-              -3.98
+              2.28
             ],
             [
               "B+2 檔位與跑道偏差",
@@ -1128,21 +270,879 @@
             ],
             [
               "負磅與減磅/泥地紅利",
-              1.52
+              -0.63
             ],
             [
               "騎練實力與配備/體能",
-              1.01
+              -0.64
             ]
           ],
           "trend": [
-            17.5,
+            8.1,
+            7.9,
+            7.8,
+            7.7,
+            7.6,
+            7.6,
+            7.6
+          ],
+          "isBoxQP": true
+        },
+        {
+          "num": 2,
+          "name": "超拍檔",
+          "code": "K484",
+          "draw": 6,
+          "weight": 132,
+          "weightDecl": 132,
+          "jockey": "楊明綸",
+          "trainer": "呂健威",
+          "officialRating": 56,
+          "ratingDelta": 0,
+          "recent": "13/2/3/13/12/12",
+          "bestTime": "1.21.96",
+          "gear": "V",
+          "daysSinceLast": 48,
+          "cdRec": "評56(+0) · 4歲閹",
+          "win": 6.0,
+          "place": 18.3,
+          "fair": 16.7,
+          "hkOdds": 15.2,
+          "ausOdds": 14.3,
+          "ev": -8.4,
+          "rating": 100.2,
+          "style": "跟前",
+          "col": "mid",
+          "row": 1,
+          "earlySpeed": 59,
+          "projTime": "1:22.05",
+          "projSec": 82.05,
+          "vsStd": 0.0,
+          "l400": 23.29,
+          "splitFrom": 11.46,
+          "splitTo": 11.83,
+          "tag": "BOMB",
+          "stamina": "均速維持",
+          "exc": "💣M23伏兵 | 最佳:1.21.96 | 配備:V",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -1.19
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.2
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.63
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.01
+            ]
+          ],
+          "trend": [
+            16.1,
+            15.8,
+            15.5,
+            15.4,
+            15.2,
+            15.2,
+            15.2
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 3,
+          "name": "熱氣球",
+          "code": "K144",
+          "draw": 4,
+          "weight": 132,
+          "weightDecl": 132,
+          "jockey": "奧爾民",
+          "trainer": "韋達",
+          "officialRating": 56,
+          "ratingDelta": 0,
+          "recent": "3/1/2/5/4/10",
+          "bestTime": "1.21.76",
+          "gear": "XB",
+          "daysSinceLast": 19,
+          "cdRec": "評56(+0) · 5歲閹",
+          "win": 14.4,
+          "place": 42.0,
+          "fair": 6.9,
+          "hkOdds": 6.3,
+          "ausOdds": 5.9,
+          "ev": -9.3,
+          "rating": 104.9,
+          "style": "居中",
+          "col": "inner",
+          "row": 2,
+          "earlySpeed": 53,
+          "projTime": "1:21.72",
+          "projSec": 81.72,
+          "vsStd": -0.33,
+          "l400": 22.88,
+          "splitFrom": 11.62,
+          "splitTo": 11.26,
+          "tag": "BANKER",
+          "stamina": "強勁後追",
+          "exc": "⭐核A·BoxQP | 最佳:1.21.76 | 配備:XB",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              2.01
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.9
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.63
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.11
+            ]
+          ],
+          "trend": [
+            6.7,
+            6.6,
+            6.4,
+            6.4,
+            6.3,
+            6.3,
+            6.3
+          ],
+          "isBoxQP": true
+        },
+        {
+          "num": 4,
+          "name": "天然數字",
+          "code": "L166",
+          "draw": 11,
+          "weight": 132,
+          "weightDecl": 132,
+          "jockey": "蔡明紹",
+          "trainer": "徐雨石",
+          "officialRating": 56,
+          "ratingDelta": -2,
+          "recent": "6/9/10/5/6/13",
+          "bestTime": "1.21.45",
+          "gear": "B",
+          "daysSinceLast": 19,
+          "cdRec": "評56(-2) · 5歲閹",
+          "win": 6.1,
+          "place": 18.6,
+          "fair": 16.4,
+          "hkOdds": 16.2,
+          "ausOdds": 15.2,
+          "ev": -0.5,
+          "rating": 100.3,
+          "style": "居中",
+          "col": "outer",
+          "row": 2,
+          "earlySpeed": 54,
+          "projTime": "1:21.76",
+          "projSec": 81.76,
+          "vsStd": -0.29,
+          "l400": 22.99,
+          "splitFrom": 11.68,
+          "splitTo": 11.31,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.21.45 | 配備:B",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              0.49
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              -1.0
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.63
+            ],
+            [
+              "騎練實力與配備/體能",
+              -0.32
+            ]
+          ],
+          "trend": [
             17.2,
             16.8,
-            16.7,
             16.5,
-            16.5,
-            16.5
+            16.4,
+            16.2,
+            16.2,
+            16.2
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 5,
+          "name": "太子",
+          "code": "K362",
+          "draw": 12,
+          "weight": 132,
+          "weightDecl": 132,
+          "jockey": "梁家俊",
+          "trainer": "伍鵬志",
+          "officialRating": 56,
+          "ratingDelta": 0,
+          "recent": "2/9/5/7/12/4",
+          "bestTime": "1.22.53",
+          "gear": "B",
+          "daysSinceLast": 19,
+          "cdRec": "評56(+0) · 5歲閹",
+          "win": 4.6,
+          "place": 13.9,
+          "fair": 21.7,
+          "hkOdds": 21.7,
+          "ausOdds": 20.4,
+          "ev": -0.9,
+          "rating": 98.7,
+          "style": "居中",
+          "col": "outer",
+          "row": 2,
+          "earlySpeed": 46,
+          "projTime": "1:22.43",
+          "projSec": 82.43,
+          "vsStd": 0.38,
+          "l400": 23.03,
+          "splitFrom": 11.7,
+          "splitTo": 11.33,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.22.53 | 配備:B",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -1.58
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              -1.0
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.63
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.24
+            ]
+          ],
+          "trend": [
+            23.0,
+            22.6,
+            22.1,
+            21.9,
+            21.7,
+            21.7,
+            21.7
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 6,
+          "name": "同心同夢",
+          "code": "L215",
+          "draw": 13,
+          "weight": 131,
+          "weightDecl": 131,
+          "jockey": "艾道拿",
+          "trainer": "甘敏斯",
+          "officialRating": 55,
+          "ratingDelta": -2,
+          "recent": "13/5/3/10/11/6",
+          "bestTime": "1.22.21",
+          "gear": "B",
+          "daysSinceLast": 48,
+          "cdRec": "評55(-2) · 5歲閹",
+          "win": 5.3,
+          "place": 16.1,
+          "fair": 18.9,
+          "hkOdds": 14.5,
+          "ausOdds": 13.6,
+          "ev": -23.2,
+          "rating": 99.5,
+          "style": "居中",
+          "col": "outer",
+          "row": 2,
+          "earlySpeed": 48,
+          "projTime": "1:22.20",
+          "projSec": 82.2,
+          "vsStd": 0.15,
+          "l400": 23.01,
+          "splitFrom": 11.69,
+          "splitTo": 11.32,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.22.21 | 配備:B",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -1.41
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              -1.0
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.49
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.49
+            ]
+          ],
+          "trend": [
+            15.4,
+            15.1,
+            14.8,
+            14.6,
+            14.5,
+            14.5,
+            14.5
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 7,
+          "name": "貴族精英",
+          "code": "L453",
+          "draw": 9,
+          "weight": 128,
+          "weightDecl": 128,
+          "jockey": "巴度",
+          "trainer": "羅富全",
+          "officialRating": 52,
+          "ratingDelta": 0,
+          "recent": "7",
+          "bestTime": "1.23.11",
+          "gear": "",
+          "daysSinceLast": 26,
+          "cdRec": "評52(+0) · 4歲閹",
+          "win": 3.2,
+          "place": 9.9,
+          "fair": 31.2,
+          "hkOdds": 28.4,
+          "ausOdds": 26.7,
+          "ev": -8.8,
+          "rating": 96.8,
+          "style": "後上",
+          "col": "outer",
+          "row": 3,
+          "earlySpeed": 34,
+          "projTime": "1:22.78",
+          "projSec": 82.78,
+          "vsStd": 0.73,
+          "l400": 22.88,
+          "splitFrom": 11.62,
+          "splitTo": 11.26,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.23.11",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -3.78
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.2
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              -0.07
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.43
+            ]
+          ],
+          "trend": [
+            30.1,
+            29.5,
+            29.0,
+            28.7,
+            28.4,
+            28.4,
+            28.4
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 8,
+          "name": "赤雲武士",
+          "code": "L502",
+          "draw": 3,
+          "weight": 127,
+          "weightDecl": 127,
+          "jockey": "艾兆禮",
+          "trainer": "廖康銘",
+          "officialRating": 51,
+          "ratingDelta": -1,
+          "recent": "7/3",
+          "bestTime": "1.23.41",
+          "gear": "H-",
+          "daysSinceLast": 19,
+          "cdRec": "評51(-1) · 4歲閹",
+          "win": 6.1,
+          "place": 18.6,
+          "fair": 16.4,
+          "hkOdds": 13.8,
+          "ausOdds": 13.0,
+          "ev": -15.3,
+          "rating": 100.3,
+          "style": "居中",
+          "col": "inner",
+          "row": 2,
+          "earlySpeed": 48,
+          "projTime": "1:22.78",
+          "projSec": 82.78,
+          "vsStd": 0.73,
+          "l400": 22.99,
+          "splitFrom": 11.68,
+          "splitTo": 11.31,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.23.41 | 配備:H-",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -2.21
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.9
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.07
+            ],
+            [
+              "騎練實力與配備/體能",
+              0.79
+            ]
+          ],
+          "trend": [
+            14.6,
+            14.4,
+            14.1,
+            13.9,
+            13.8,
+            13.8,
+            13.8
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 9,
+          "name": "彩虹七色",
+          "code": "K145",
+          "draw": 10,
+          "weight": 127,
+          "weightDecl": 127,
+          "jockey": "班德禮",
+          "trainer": "蘇偉賢",
+          "officialRating": 51,
+          "ratingDelta": -2,
+          "recent": "10/10/8/-/4/2",
+          "bestTime": "1.22.20",
+          "gear": "B/TT",
+          "daysSinceLast": 79,
+          "cdRec": "評51(-2) · 5歲閹",
+          "win": 5.4,
+          "place": 16.4,
+          "fair": 18.5,
+          "hkOdds": 16.9,
+          "ausOdds": 15.9,
+          "ev": -8.9,
+          "rating": 99.6,
+          "style": "居中",
+          "col": "outer",
+          "row": 2,
+          "earlySpeed": 48,
+          "projTime": "1:22.14",
+          "projSec": 82.14,
+          "vsStd": 0.09,
+          "l400": 23.01,
+          "splitFrom": 11.69,
+          "splitTo": 11.32,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "最佳:1.22.20 | 配備:B/TT",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              0.31
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              -1.0
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.07
+            ],
+            [
+              "騎練實力與配備/體能",
+              -0.13
+            ]
+          ],
+          "trend": [
+            17.9,
+            17.6,
+            17.2,
+            17.1,
+            16.9,
+            16.9,
+            16.9
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 10,
+          "name": "開心瑰寶",
+          "code": "L027",
+          "draw": 2,
+          "weight": 125,
+          "weightDecl": 127,
+          "jockey": "鍾易禮 (-2)",
+          "trainer": "告東尼",
+          "officialRating": 51,
+          "ratingDelta": -3,
+          "recent": "12/11/13/10/11/11",
+          "bestTime": "1.22.53",
+          "gear": "CP1/TT",
+          "daysSinceLast": 30,
+          "cdRec": "評51(-3) · 5歲閹",
+          "win": 6.3,
+          "place": 18.9,
+          "fair": 15.9,
+          "hkOdds": 13.5,
+          "ausOdds": 12.7,
+          "ev": -15.6,
+          "rating": 100.4,
+          "style": "跟前",
+          "col": "inner",
+          "row": 1,
+          "earlySpeed": 61,
+          "projTime": "1:22.27",
+          "projSec": 82.27,
+          "vsStd": 0.22,
+          "l400": 23.29,
+          "splitFrom": 11.46,
+          "splitTo": 11.83,
+          "tag": "BOMB",
+          "stamina": "均速維持",
+          "exc": "💣M23伏兵 | 最佳:1.22.53 | 配備變動(CP1/TT) | JTDS協同(告東尼×鍾易禮)",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -4.06
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.9
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.35
+            ],
+            [
+              "騎練實力與配備/體能",
+              2.61
+            ]
+          ],
+          "trend": [
+            14.3,
+            14.0,
+            13.8,
+            13.6,
+            13.5,
+            13.5,
+            13.5
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 11,
+          "name": "潮流勇駒",
+          "code": "L209",
+          "draw": 1,
+          "weight": 124,
+          "weightDecl": 124,
+          "jockey": "黎應揚",
+          "trainer": "黎昭昇",
+          "officialRating": 48,
+          "ratingDelta": 0,
+          "recent": "11/2/7/6/2/8",
+          "bestTime": "1.21.97",
+          "gear": "B/XB",
+          "daysSinceLast": 26,
+          "cdRec": "評48(+0) · 4歲閹",
+          "win": 8.3,
+          "place": 24.8,
+          "fair": 12.0,
+          "hkOdds": 10.2,
+          "ausOdds": 9.6,
+          "ev": -15.8,
+          "rating": 101.9,
+          "style": "跟前",
+          "col": "inner",
+          "row": 1,
+          "earlySpeed": 65,
+          "projTime": "1:21.88",
+          "projSec": 81.88,
+          "vsStd": -0.17,
+          "l400": 23.25,
+          "splitFrom": 11.44,
+          "splitTo": 11.81,
+          "tag": "LEG",
+          "stamina": "均速維持",
+          "exc": "最佳:1.21.97 | 配備:B/XB",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              0.67
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.9
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.49
+            ],
+            [
+              "騎練實力與配備/體能",
+              -0.47
+            ]
+          ],
+          "trend": [
+            10.8,
+            10.6,
+            10.4,
+            10.3,
+            10.2,
+            10.2,
+            10.2
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 12,
+          "name": "好運年",
+          "code": "K443",
+          "draw": 14,
+          "weight": 122,
+          "weightDecl": 122,
+          "jockey": "潘頓",
+          "trainer": "葉楚航",
+          "officialRating": 46,
+          "ratingDelta": 0,
+          "recent": "4/2/9/6/2/4",
+          "bestTime": "1.22.18",
+          "gear": "",
+          "daysSinceLast": 26,
+          "cdRec": "評46(+0) · 5歲閹",
+          "win": 9.9,
+          "place": 29.6,
+          "fair": 10.1,
+          "hkOdds": 7.7,
+          "ausOdds": 7.2,
+          "ev": -23.5,
+          "rating": 102.9,
+          "style": "後上",
+          "col": "outer",
+          "row": 3,
+          "earlySpeed": 41,
+          "projTime": "1:21.92",
+          "projSec": 81.92,
+          "vsStd": -0.13,
+          "l400": 22.73,
+          "splitFrom": 11.55,
+          "splitTo": 11.18,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "⭐BoxQP | 最佳:1.22.18",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              1.16
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              -1.0
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.77
+            ],
+            [
+              "騎練實力與配備/體能",
+              1.44
+            ]
+          ],
+          "trend": [
+            8.2,
+            8.0,
+            7.9,
+            7.8,
+            7.7,
+            7.7,
+            7.7
+          ],
+          "isBoxQP": true
+        },
+        {
+          "num": 13,
+          "name": "開心孖寶",
+          "code": "K475",
+          "draw": 5,
+          "weight": 121,
+          "weightDecl": 121,
+          "jockey": "何澤堯",
+          "trainer": "桂福特",
+          "officialRating": 45,
+          "ratingDelta": -2,
+          "recent": "9/10/8/10/3/8",
+          "bestTime": "-",
+          "gear": "XB/B2",
+          "daysSinceLast": 19,
+          "cdRec": "評45(-2) · 5歲閹",
+          "win": 6.7,
+          "place": 20.4,
+          "fair": 14.9,
+          "hkOdds": 10.5,
+          "ausOdds": 9.9,
+          "ev": -29.3,
+          "rating": 100.8,
+          "style": "跟前",
+          "col": "mid",
+          "row": 1,
+          "earlySpeed": 58,
+          "projTime": "1:22.19",
+          "projSec": 82.19,
+          "vsStd": 0.14,
+          "l400": 23.28,
+          "splitFrom": 11.45,
+          "splitTo": 11.83,
+          "tag": "LEG",
+          "stamina": "均速維持",
+          "exc": "新距離/初出 | 配備變動(XB/B2)",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -1.1
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.2
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              0.91
+            ],
+            [
+              "騎練實力與配備/體能",
+              1.42
+            ]
+          ],
+          "trend": [
+            11.1,
+            10.9,
+            10.7,
+            10.6,
+            10.5,
+            10.5,
+            10.5
+          ],
+          "isBoxQP": false
+        },
+        {
+          "num": 14,
+          "name": "傳承精神",
+          "code": "L156",
+          "draw": 7,
+          "weight": 120,
+          "weightDecl": 120,
+          "jockey": "田泰安",
+          "trainer": "姚本輝",
+          "officialRating": 44,
+          "ratingDelta": -2,
+          "recent": "6/5/8/11/8",
+          "bestTime": "-",
+          "gear": "B/XB",
+          "daysSinceLast": 26,
+          "cdRec": "評44(-2) · 4歲閹",
+          "win": 5.7,
+          "place": 17.3,
+          "fair": 17.5,
+          "hkOdds": 12.4,
+          "ausOdds": 11.7,
+          "ev": -29.3,
+          "rating": 99.9,
+          "style": "居中",
+          "col": "mid",
+          "row": 2,
+          "earlySpeed": 49,
+          "projTime": "1:22.21",
+          "projSec": 82.21,
+          "vsStd": 0.16,
+          "l400": 23.0,
+          "splitFrom": 11.68,
+          "splitTo": 11.32,
+          "tag": "LEG",
+          "stamina": "強勁後追",
+          "exc": "新距離/初出 | 配備:B/XB",
+          "vet": null,
+          "adj": [
+            [
+              "近績與最佳時間速度",
+              -2.01
+            ],
+            [
+              "B+2 檔位與跑道偏差",
+              0.2
+            ],
+            [
+              "負磅與減磅/泥地紅利",
+              1.05
+            ],
+            [
+              "騎練實力與配備/體能",
+              1.07
+            ]
+          ],
+          "trend": [
+            13.1,
+            12.9,
+            12.6,
+            12.5,
+            12.4,
+            12.4,
+            12.4
           ],
           "isBoxQP": false
         }
@@ -3520,7 +3520,7 @@
     },
     {
       "id": 5,
-      "time": "14:30",
+      "time": "14:35",
       "track": "B+2",
       "dist": "1000m",
       "distNum": 1000,
@@ -4464,7 +4464,7 @@
     },
     {
       "id": 6,
-      "time": "15:00",
+      "time": "15:05",
       "track": "B+2",
       "dist": "1600m",
       "distNum": 1600,
@@ -5408,7 +5408,7 @@
     },
     {
       "id": 7,
-      "time": "15:35",
+      "time": "15:40",
       "track": "B+2",
       "dist": "1400m",
       "distNum": 1400,
@@ -6352,7 +6352,7 @@
     },
     {
       "id": 8,
-      "time": "16:05",
+      "time": "16:10",
       "track": "B+2",
       "dist": "1400m",
       "distNum": 1400,
